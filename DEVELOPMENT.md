@@ -107,3 +107,22 @@ losslessly without changing their vector geometry. True vector figures are left 
 Only visible leading images should set `priority`; other images default to native lazy loading.
 Generated URLs are content-hashed and cached immutably for a year in Next.js and Azure Static
 Web Apps. The pronunciation demo is independent of this pipeline and is left untouched.
+
+## Spectrogram tutorial
+
+The twelve-lesson tutorial at `/blog/reading-speech-spectrograms` adapts diagrams from
+[Alexander Metzger's portfolio](https://sandergi.com/blog/reflecting-on-uw.html) and adds a
+bidirectional sound–spelling reference from `app/blog/spectrogram/spelling-patterns.ts`.
+The original lesson sound clips and phrase examples come from the Koel speech app.
+The article serves those assets locally and loads diagrams as readers approach them.
+The five-letter guess list combines the public-domain Webster's Second
+International `web2` word list distributed with macOS and the
+[CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict). The CMU license is
+kept with the list in `app/blog/spectrogram/CMUDICT-LICENSE.txt`.
+
+Game spectrograms are generated from Koel's minimal-pair audio with
+`python3 scripts/generate-spectrogram-puzzles.py /path/to/minimal-pair-audios`
+(FFmpeg, NumPy, and Pillow). The puzzle definitions in `app/blog/spectrogram/puzzles.json`
+include manually estimated phoneme boundaries in seconds and the zero-based letter positions
+for each sound. If a recording changes, check its annotations against the replacement clip.
+Game progress is stored on the reader's device.

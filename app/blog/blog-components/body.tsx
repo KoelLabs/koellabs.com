@@ -1,9 +1,14 @@
 import StripePattern from '@/components/stripe-pattern';
 import React, { PropsWithChildren } from 'react';
 
-export default function BlogBody({ children }: PropsWithChildren) {
+export default function BlogBody({
+  children,
+  compactTop = false,
+}: PropsWithChildren<{ compactTop?: boolean }>) {
   return (
-    <div className="bg-white/50 py-24 sm:py-32 relative">
+    <div
+      className={`relative bg-white/50 pb-24 sm:pb-32 ${compactTop ? 'pt-10 sm:pt-14' : 'pt-24 sm:pt-32'}`}
+    >
       <div className="mx-auto absolute opacity-25 sm:opacity-100 top-0 left-0 right-0 bottom-0 lg:max-w-[1346px] justify-between z-[-1] h-[1300px] lg:flex hidden">
         <div className="h-full"></div>
         <div className="w-[1px] h-full bg-gradient-to-b from-white via-30% via-neutral-200 to-neutral-400"></div>

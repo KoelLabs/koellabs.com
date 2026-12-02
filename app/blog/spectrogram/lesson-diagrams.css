@@ -1,0 +1,1203 @@
+.spectrogram-lab {
+  --lab-text: #171717;
+  --lab-muted: #525252;
+  --lab-border: #e5e5e5;
+  --lab-axis: #a3a3a3;
+  --lab-surface: #fafafa;
+  --lab-plot: #fff;
+  --lab-blue: #3779b5;
+  --lab-navy: #154063;
+  --lab-blue-soft: #edf5fc;
+  --lab-blue-border: #a8c5df;
+  --lab-tone-1: #3779b5;
+  --lab-tone-2: #9a5820;
+  --lab-tone-3: #705594;
+  --lab-f1: var(--lab-tone-1);
+  --lab-f2: var(--lab-tone-3);
+  --lab-success: #065f46;
+  --lab-success-border: #a7f3d0;
+  --lab-success-bg: #ecfdf5;
+  --lab-error: #9f1239;
+  --lab-error-border: #fecdd3;
+  --lab-error-bg: #fff1f2;
+  color: var(--lab-text);
+  container-type: inline-size;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  min-width: 0;
+
+  /* The blog's inset white frame and compact control sizes. */
+  .spectrogram-panel {
+    background: #fff;
+    border: 1px solid var(--lab-border);
+    border-radius: 1rem;
+    min-width: 0;
+  }
+
+  .spectrogram-stage {
+    padding: clamp(0.75rem, 3cqi, 1.5rem);
+  }
+
+  .spectrogram-stage:has(> .stack-lab) {
+    border-radius: calc(1rem - 1px);
+    overflow: clip;
+    padding: 0;
+  }
+
+  [data-lesson-status] {
+    background: var(--lab-surface);
+    border-radius: 0 0 calc(1rem - 1px) calc(1rem - 1px);
+    border-top: 1px solid var(--lab-border);
+    color: var(--lab-muted);
+    font-size: 0.75rem;
+    padding: 0.625rem clamp(0.75rem, 3cqi, 1.5rem);
+  }
+
+  .spectrogram-stage [hidden],
+  [data-lesson-status]:empty {
+    display: none;
+  }
+
+  .spectrogram-stage p {
+    color: var(--lab-muted);
+  }
+
+  .spectrogram-stage h3,
+  .spectrogram-stage h4 {
+    color: var(--lab-text);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  .spectrogram-lesson-heading {
+    border-bottom: 1px solid var(--lab-border);
+    margin-bottom: 1rem;
+    padding-bottom: 0.875rem;
+  }
+
+  .spectrogram-lesson-heading h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .spectrogram-stage button {
+    cursor: pointer;
+  }
+
+  .spectrogram-stage button:disabled {
+    cursor: default;
+  }
+
+  .spectrogram-stage :is(button, input, audio, [tabindex]):focus-visible {
+    outline: 2px solid var(--lab-blue);
+    outline-offset: 2px;
+  }
+
+  .spectrogram-stage input {
+    accent-color: var(--lab-blue);
+  }
+
+  .spectrogram-stage canvas {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  :is(
+    .pressure-controls button,
+    .wave-controls button,
+    .formant-view-bar button,
+    [data-formant-options] button,
+    .formant-next-question,
+    .pattern-tabs button,
+    .pattern-example-buttons button,
+    [data-pattern-quiz-options] button,
+    .endless-actions button
+  ) {
+    background: #fff;
+    border: 1px solid var(--lab-border);
+    border-radius: 0.75rem;
+    color: var(--lab-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    min-height: 2.25rem;
+    padding: 0.4375rem 0.75rem;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  :is(
+      .formant-view-bar button,
+      [data-formant-options] button,
+      .pattern-tabs button,
+      .pattern-example-buttons button,
+      [data-pattern-quiz-options] button,
+      .endless-actions button
+    ):hover:not(:disabled, [aria-pressed='true']) {
+    background: var(--lab-surface);
+    border-color: var(--lab-axis);
+  }
+
+  :is(
+    .pressure-controls button,
+    .wave-controls button,
+    .formant-next-question,
+    [data-endless-next]
+  ) {
+    background: var(--lab-text);
+    border-color: var(--lab-text);
+    color: #fff;
+  }
+
+  :is(
+      .pressure-controls button,
+      .wave-controls button,
+      .formant-next-question,
+      [data-endless-next]
+    ):hover:not(:disabled) {
+    background: #404040;
+    border-color: #404040;
+    color: #fff;
+  }
+
+  :is(.wave-controls button, .endless-actions button):disabled {
+    opacity: 0.55;
+  }
+
+  :is(.formant-view-bar, .pattern-tabs, .pattern-example-buttons) button[aria-pressed='true'],
+  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button).is-sounding,
+  .formant-vowel-plot button.is-active {
+    background: var(--lab-blue-soft);
+    border-color: var(--lab-blue);
+    color: var(--lab-navy);
+  }
+
+  :is([data-formant-options], [data-pattern-quiz-options]) button.is-correct {
+    background: var(--lab-success-bg);
+    border-color: var(--lab-success-border);
+    color: var(--lab-success);
+  }
+
+  :is([data-formant-options], [data-pattern-quiz-options]) button.is-wrong {
+    background: var(--lab-error-bg);
+    border-color: var(--lab-error-border);
+    color: var(--lab-error);
+  }
+
+  /* IPA and the dialect comparison. */
+  .ipa-chart-intro p,
+  .ipa-vowel-layout h4 + p {
+    margin: 0.375rem 0 0.875rem;
+  }
+
+  .ipa-table-scroll {
+    overflow-x: auto;
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+
+  .ipa-consonant-grid {
+    border-bottom: 1px solid var(--lab-border);
+    display: grid;
+    grid-template-columns: 6.25rem repeat(8, minmax(4.25rem, 1fr));
+    min-width: 42.25rem;
+  }
+
+  .ipa-corner,
+  .ipa-place,
+  .ipa-manner,
+  .ipa-cell {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ipa-corner,
+  .ipa-place {
+    color: var(--lab-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.25rem 0;
+    text-align: center;
+  }
+
+  .ipa-manner,
+  .ipa-cell {
+    border-top: 1px solid var(--lab-border);
+    min-height: 2.25rem;
+  }
+
+  .ipa-manner {
+    font-size: 0.75rem;
+    font-weight: 600;
+    justify-content: flex-start;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .ipa-cell {
+    border-inline-start: 1px solid var(--lab-border);
+    gap: 0.125rem;
+  }
+
+  .ipa-symbol,
+  .ipa-vowel,
+  .formant-vowel-plot button {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--lab-border);
+    color: var(--lab-text);
+    display: inline-flex;
+    font-weight: 600;
+    justify-content: center;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .ipa-symbol {
+    border-color: transparent;
+    border-radius: 0.375rem;
+    font-size: 1.0625rem;
+    height: 1.875rem;
+    min-width: 1.75rem;
+    padding: 0 0.125rem;
+  }
+
+  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button):hover:not(:disabled) {
+    background: var(--lab-blue-soft);
+    border-color: var(--lab-blue-border);
+    color: var(--lab-navy);
+  }
+
+  .ipa-consonant-glossary {
+    display: grid;
+    font-size: 0.75rem;
+    gap: 0.875rem;
+    margin-top: 1rem;
+  }
+
+  .ipa-consonant-glossary > div > b,
+  .ipa-plain-definitions b {
+    font-weight: 600;
+  }
+
+  .ipa-consonant-glossary > div > div {
+    display: grid;
+    gap: 0.375rem 0.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 0.375rem;
+  }
+
+  .ipa-consonant-glossary span,
+  .ipa-plain-definitions span {
+    color: var(--lab-muted);
+  }
+
+  .ipa-consonant-glossary strong,
+  .ipa-plain-definitions b {
+    color: var(--lab-text);
+  }
+
+  .ipa-vowel-layout {
+    align-items: start;
+    border-top: 1px solid var(--lab-border);
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+  }
+
+  .ipa-plain-definitions {
+    display: grid;
+    font-size: 0.75rem;
+    gap: 0.375rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ipa-vowel-chart,
+  .formant-vowel-plot {
+    border-left: 1px solid var(--lab-axis);
+    position: relative;
+  }
+
+  .ipa-vowel-chart {
+    border-top: 1px solid var(--lab-axis);
+    margin: 1.25rem 0 0 2.125rem;
+    min-height: 16rem;
+  }
+
+  .ipa-vowel,
+  .formant-vowel-plot button {
+    border-radius: 50%;
+    position: absolute;
+    translate: -50% -50%;
+  }
+
+  .ipa-vowel {
+    flex-direction: column;
+    height: 2.5rem;
+    left: var(--left);
+    top: var(--top);
+    width: 2.5rem;
+  }
+
+  .ipa-vowel b {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .ipa-vowel small {
+    color: var(--lab-muted);
+    font-size: 0.5625rem;
+    line-height: 1.3;
+  }
+
+  .ipa-axis,
+  .formant-axis {
+    color: var(--lab-muted);
+    font-size: 0.625rem;
+    font-weight: 500;
+    position: absolute;
+  }
+
+  :is(.ipa-axis-front, .formant-axis.is-front) {
+    left: 0;
+    top: -1.125rem;
+  }
+
+  :is(.ipa-axis-back, .formant-axis.is-back) {
+    right: 0;
+    top: -1.125rem;
+  }
+
+  .ipa-axis-close,
+  .ipa-axis-open {
+    left: -2rem;
+  }
+
+  .ipa-axis-close,
+  .formant-axis.is-close {
+    top: 0;
+  }
+
+  .ipa-axis-open,
+  .formant-axis.is-open {
+    bottom: 0;
+  }
+
+  .ipa-word-examples {
+    display: grid;
+    gap: 0.75rem 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ipa-word-examples article,
+  .pressure-takeaway-grid article,
+  .formant-reading > div {
+    min-width: 0;
+  }
+
+  .ipa-word-examples :is(span, strong),
+  .formant-reading :is(span, strong, small) {
+    display: block;
+  }
+
+  .ipa-word-examples span {
+    font-weight: 600;
+  }
+
+  .ipa-word-examples strong,
+  .formant-reading strong {
+    color: var(--lab-navy);
+    font-weight: 600;
+  }
+
+  .ipa-word-examples p,
+  .pressure-takeaway-grid p {
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+  }
+
+  .dialect-table {
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+
+  .dialect-row {
+    align-items: start;
+    border-bottom: 1px solid var(--lab-border);
+    display: grid;
+    font-size: 0.8125rem;
+    gap: 0.625rem;
+    grid-template-columns: minmax(5rem, 0.75fr) repeat(2, minmax(5.5rem, 1fr)) minmax(6rem, 1fr);
+    min-width: 24.5rem;
+    padding: 0.6875rem 0.75rem;
+  }
+
+  .dialect-row:last-child {
+    border-bottom: 0;
+  }
+
+  .dialect-head {
+    background: var(--lab-surface);
+    font-weight: 600;
+  }
+
+  .dialect-row small {
+    color: var(--lab-muted);
+    font-size: inherit;
+  }
+
+  .spectrogram-callout {
+    border-inline-start: 2px solid var(--lab-blue-border);
+    color: var(--lab-navy);
+    margin-top: 1rem;
+    padding-inline-start: 0.75rem;
+  }
+
+  /* Pressure, waveform, and spectrum controls. */
+  .pressure-lab {
+    --pressure-compression: #bc5439;
+    --pressure-rarefaction: var(--lab-blue);
+    --pressure-baseline: #737373;
+  }
+
+  .pressure-lab canvas {
+    height: clamp(12rem, 36cqi, 16rem);
+  }
+
+  .stack-lab canvas {
+    height: clamp(14rem, 46cqi, 21rem);
+  }
+
+  .pressure-controls,
+  .spectrum-picker,
+  .stack-rotation-control {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.875rem;
+    padding-block: 0.625rem;
+  }
+
+  .pressure-controls,
+  .stack-rotation-control {
+    border-top: 1px solid var(--lab-border);
+  }
+
+  .pressure-controls span {
+    align-items: center;
+    color: var(--lab-muted);
+    display: inline-flex;
+    font-size: 0.75rem;
+    gap: 0.375rem;
+  }
+
+  .pressure-key {
+    border-radius: 50%;
+    display: inline-block;
+    flex: 0 0 0.5rem;
+    height: 0.5rem;
+    width: 0.5rem;
+  }
+
+  .pressure-key.is-compression {
+    background: var(--pressure-compression);
+  }
+
+  .pressure-key.is-rarefaction {
+    background: var(--pressure-rarefaction);
+  }
+
+  .pressure-key.is-baseline {
+    background: var(--pressure-baseline);
+  }
+
+  .pressure-takeaway-grid,
+  .formant-reading {
+    border-top: 1px solid var(--lab-border);
+    display: grid;
+    gap: 0.75rem 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0.875rem;
+    padding-top: 0.875rem;
+  }
+
+  .wave-controls {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem 1.125rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    padding-bottom: 0.75rem;
+  }
+
+  .wave-controls label {
+    display: grid;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    gap: 0.25rem 0.375rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .wave-controls input {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .wave-controls output {
+    color: var(--lab-navy);
+    font-variant-numeric: tabular-nums;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .wave-canvas-wrap,
+  .spectrum-grid {
+    border-top: 1px solid var(--lab-border);
+  }
+
+  .wave-canvas-wrap {
+    padding: 0.5rem 0.75rem 1.625rem 2rem;
+    position: relative;
+  }
+
+  .wave-canvas-wrap canvas,
+  .spectrum-grid canvas {
+    height: clamp(10rem, 34cqi, 15rem);
+  }
+
+  .wave-y-label,
+  .wave-x-label,
+  .real-spectrogram-y,
+  .real-spectrogram-x,
+  .spectrogram-frequency-axis,
+  .spectrogram-time-axis {
+    color: var(--lab-muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+
+  .wave-y-label {
+    left: 0.375rem;
+    position: absolute;
+    top: 50%;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: left top;
+  }
+
+  .wave-x-label {
+    bottom: 0.375rem;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .spectrogram-equation {
+    font-size: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .spectrum-picker {
+    gap: 0.375rem;
+    padding-top: 0;
+  }
+
+  .spectrum-picker label {
+    align-items: center;
+    border: 1px solid var(--lab-border);
+    border-radius: 0.625rem;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.8125rem;
+    gap: 0.375rem;
+    min-height: 2.125rem;
+    padding: 0.25rem 0.5rem;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
+
+  .spectrum-picker label:hover {
+    background: var(--lab-surface);
+    border-color: var(--lab-axis);
+  }
+
+  .spectrum-picker label:has(:checked) {
+    background: var(--lab-blue-soft);
+    border-color: var(--lab-blue-border);
+  }
+
+  .spectrum-picker input {
+    accent-color: var(--tone);
+  }
+
+  .spectrum-picker label:nth-child(1) {
+    --tone: var(--lab-tone-1);
+  }
+
+  .spectrum-picker label:nth-child(2) {
+    --tone: var(--lab-tone-2);
+  }
+
+  .spectrum-picker label:nth-child(3) {
+    --tone: var(--lab-tone-3);
+  }
+
+  .spectrum-picker span::before {
+    background: var(--tone);
+    border-radius: 50%;
+    content: '';
+    display: inline-block;
+    height: 0.4375rem;
+    margin-right: 0.25rem;
+    width: 0.4375rem;
+  }
+
+  .spectrum-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spectrum-grid figure {
+    min-width: 0;
+    padding: 0.625rem 0.75rem 1.625rem;
+    position: relative;
+  }
+
+  .spectrum-grid figure + figure {
+    border-left: 1px solid var(--lab-border);
+  }
+
+  .spectrum-grid figcaption,
+  .formant-lab figcaption,
+  .mel-comparison figcaption,
+  .log-mel-example figcaption {
+    color: var(--lab-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+  }
+
+  .stack-rotation-control {
+    display: grid;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    grid-template-columns: auto minmax(4rem, 1fr) auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .stack-rotation-control input {
+    width: 100%;
+  }
+
+  /* Recorded spectrograms and formant views share the same axis treatment. */
+  .mel-comparison {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mel-comparison figure + figure {
+    border-top: 1px solid var(--lab-border);
+    padding-top: 1rem;
+  }
+
+  .mel-comparison figcaption span {
+    color: var(--lab-muted);
+    display: block;
+    font-weight: 400;
+  }
+
+  .log-mel-example audio {
+    display: block;
+    margin-top: 0.5rem;
+    width: min(100%, 22rem);
+  }
+
+  .real-spectrogram-shell,
+  .formant-spectrogram,
+  .formant-quiz-visual,
+  .endless-spectrogram {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 1.125rem;
+    min-width: 0;
+  }
+
+  .real-spectrogram-shell {
+    height: clamp(8rem, 28cqi, 13rem);
+  }
+
+  .real-spectrogram-shell img,
+  .formant-image-wrap,
+  .formant-quiz-visual img,
+  .endless-image-wrap {
+    background: var(--lab-plot);
+    border-bottom: 1px solid var(--lab-border);
+    border-inline-start: 1px solid var(--lab-border);
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .real-spectrogram-shell img,
+  .formant-image-wrap img,
+  .formant-quiz-visual img,
+  .endless-image-wrap img {
+    display: block;
+    height: 100%;
+    object-fit: fill;
+    width: 100%;
+  }
+
+  .real-spectrogram-y,
+  .endless-spectrogram > .spectrogram-frequency-axis {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: space-between;
+    padding: 0.125rem 0;
+  }
+
+  .real-spectrogram-y i {
+    font-style: normal;
+  }
+
+  .real-spectrogram-y b,
+  .endless-spectrogram > .spectrogram-frequency-axis span:nth-child(2) {
+    transform: rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+
+  .real-spectrogram-x,
+  .endless-spectrogram > .spectrogram-time-axis {
+    align-self: end;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .formant-lab,
+  .formant-quiz,
+  .pattern-unit,
+  .pattern-check-body {
+    display: grid;
+    gap: 0.875rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formant-view-bar {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .formant-view-bar [data-formant-view-caption] {
+    align-self: center;
+    color: var(--lab-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .formant-view-bar > div {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .formant-spectrogram,
+  .formant-lab canvas {
+    height: clamp(12rem, 36cqi, 16rem);
+  }
+
+  .formant-image-wrap {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .formant-band {
+    border-top: 2px dashed currentColor;
+    inset-inline: 0;
+    pointer-events: none;
+    position: absolute;
+    top: var(--y);
+  }
+
+  .formant-band b {
+    background: #fff;
+    border-radius: 0.25rem;
+    font-size: 0.6875rem;
+    inset-inline-start: 0;
+    line-height: 1.2;
+    padding: 0.125rem 0.375rem;
+    position: absolute;
+    translate: 0 -100%;
+  }
+
+  .formant-band.is-f2 b {
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+  }
+
+  .formant-band.is-f1,
+  .formant-reading > div:nth-child(2) strong {
+    color: var(--lab-f1);
+  }
+
+  .formant-band.is-f2,
+  .formant-reading > div:nth-child(3) strong {
+    color: var(--lab-f2);
+  }
+
+  .formant-vowel-plot {
+    border-bottom: 1px solid var(--lab-axis);
+    margin: 1.25rem 0.625rem 0.5rem 3.75rem;
+    min-height: clamp(12rem, 35cqi, 16rem);
+  }
+
+  .formant-vowel-plot button {
+    font-size: 0.875rem;
+    height: 1.75rem;
+    left: calc(var(--x) + var(--label-offset, 0px));
+    top: var(--y);
+    width: 1.75rem;
+  }
+
+  .formant-vowel-plot button:hover,
+  .formant-vowel-plot button:focus-visible,
+  .formant-vowel-plot button.is-active {
+    z-index: 1;
+  }
+
+  .formant-axis.is-close,
+  .formant-axis.is-open {
+    left: -3.625rem;
+    width: 3.25rem;
+  }
+
+  .formant-reading :is(span, small) {
+    color: var(--lab-muted);
+    font-size: 0.75rem;
+  }
+
+  .formant-reading strong {
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .formant-quiz {
+    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .formant-quiz-visual {
+    height: clamp(14rem, 32cqi, 16rem);
+  }
+
+  .formant-quiz-copy > span,
+  .pattern-check-heading > span,
+  .pattern-unit [data-pattern-kicker] {
+    color: var(--lab-navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .formant-quiz-copy h4,
+  .pattern-unit h4 {
+    margin: 0.125rem 0 0.375rem;
+  }
+
+  .formant-quiz-copy [data-formant-options],
+  .pattern-check [data-pattern-quiz-options] {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+  }
+
+  .formant-quiz-copy [data-formant-options] button {
+    text-align: left;
+  }
+
+  :is([data-formant-options], [data-pattern-quiz-options]) button:is(.is-correct, .is-wrong) {
+    font-weight: 600;
+  }
+
+  .formant-quiz-copy [data-formant-feedback],
+  .pattern-check [data-pattern-quiz-feedback] {
+    font-size: 0.8125rem;
+    margin-top: 0.625rem;
+  }
+
+  .formant-next-question {
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  /* Sound categories and word-region practice. */
+  .pattern-tabs {
+    display: grid;
+    gap: 0.375rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pattern-tabs button {
+    padding-inline: 0.375rem;
+  }
+
+  .pattern-unit {
+    align-items: start;
+    margin-top: 0.875rem;
+  }
+
+  .pattern-spectrogram {
+    height: clamp(13rem, 33cqi, 16rem);
+  }
+
+  .pattern-example-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .pattern-example-buttons button {
+    min-height: 2rem;
+    padding-inline: 0.625rem;
+  }
+
+  .pattern-copy ul {
+    color: var(--lab-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    list-style: disc;
+    margin: 0.5rem 0 0.75rem;
+    padding-left: 1.125rem;
+  }
+
+  .pattern-copy li + li {
+    margin-top: 0.25rem;
+  }
+
+  .pattern-check {
+    border-top: 1px solid var(--lab-border);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .pattern-check-heading {
+    margin-bottom: 0.625rem;
+  }
+
+  .pattern-quiz-spectrogram {
+    height: 10rem;
+  }
+
+  .pattern-check [data-pattern-quiz-options] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+
+  .endless-score {
+    color: var(--lab-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.625rem;
+  }
+
+  .endless-score b {
+    color: var(--lab-text);
+  }
+
+  .endless-spectrogram {
+    height: clamp(10rem, 31cqi, 16rem);
+  }
+
+  .endless-image-wrap {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .practice-region {
+    background: rgb(255 255 255 / 14%);
+    border: 1px solid var(--lab-navy);
+    border-radius: 0.375rem;
+    inset-block: 1px;
+    left: var(--start);
+    padding: 0;
+    position: absolute;
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+    width: max(var(--width), 1.2%);
+  }
+
+  .practice-region:is(:hover, :focus-visible):not(:disabled) {
+    background: rgb(55 121 181 / 22%);
+    border-color: var(--lab-blue);
+  }
+
+  .spectrogram-stage .practice-region:focus-visible {
+    outline-offset: -3px;
+    z-index: 1;
+  }
+
+  .practice-region span {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--lab-blue-border);
+    border-radius: 0.375rem;
+    color: var(--lab-navy);
+    display: flex;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    height: 1.125rem;
+    justify-content: center;
+    left: 50%;
+    min-width: 1rem;
+    padding: 0 0.125rem;
+    position: absolute;
+    top: 0.25rem;
+    translate: -50% 0;
+  }
+
+  .practice-region.is-correct {
+    background: rgb(16 185 129 / 25%);
+    border: 2px solid var(--lab-success);
+  }
+
+  .practice-region.is-wrong {
+    background: rgb(225 29 72 / 18%);
+    border: 2px solid var(--lab-error);
+  }
+
+  .practice-region.is-correct span {
+    background: var(--lab-success-bg);
+    border-color: var(--lab-success-border);
+    color: var(--lab-success);
+  }
+
+  .practice-region.is-wrong span {
+    background: var(--lab-error-bg);
+    border-color: var(--lab-error-border);
+    color: var(--lab-error);
+  }
+
+  .endless-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  .endless-hint,
+  .endless-feedback:not(:empty) {
+    font-size: 0.8125rem;
+    margin-top: 0.625rem;
+  }
+
+  .endless-feedback.is-correct {
+    color: var(--lab-success);
+  }
+
+  .endless-feedback.is-wrong {
+    color: var(--lab-error);
+  }
+
+  @container (max-width: 37rem) {
+    .ipa-vowel-layout,
+    .formant-lab,
+    .formant-quiz,
+    .pattern-unit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .formant-quiz-visual {
+      height: clamp(12rem, 57cqi, 15rem);
+    }
+
+    .pattern-spectrogram {
+      height: clamp(11rem, 50cqi, 14rem);
+    }
+
+    .wave-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wave-controls button {
+      justify-self: start;
+    }
+  }
+
+  @container (max-width: 27rem) {
+    .pressure-takeaway-grid,
+    .spectrogram-equation,
+    .spectrum-grid,
+    .pattern-check-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ipa-consonant-glossary > div > div,
+    .ipa-word-examples,
+    .pattern-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wave-controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pressure-controls {
+      display: grid;
+      justify-items: start;
+    }
+
+    .spectrum-grid figure + figure {
+      border-left: 0;
+      border-top: 1px solid var(--lab-border);
+    }
+
+    .stack-rotation-control {
+      gap: 0.25rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stack-rotation-control input {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .stack-rotation-control span:last-child {
+      text-align: right;
+    }
+
+    .formant-reading {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formant-reading > div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spectrogram-stage :is(button, label) {
+      transition: none;
+    }
+  }
+}

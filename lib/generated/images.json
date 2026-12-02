@@ -470,6 +470,103 @@
       }
     ]
   },
+  "/blog/spectrograms/comparison/pronunciation-narrowband.webp": {
+    "sourceHash": "aee911f06e1a618034a9",
+    "width": 820,
+    "height": 330,
+    "encoding": "lossless",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/6785e735b01bfaea33d6.webp",
+        "bytes": 22444
+      },
+      {
+        "width": 640,
+        "src": "/optimized/182d2d0127fc0fc9d583.webp",
+        "bytes": 74522
+      },
+      {
+        "width": 820,
+        "src": "/optimized/3a70f2365f117530ea76.webp",
+        "bytes": 116818
+      }
+    ]
+  },
+  "/blog/spectrograms/comparison/pronunciation-wideband.webp": {
+    "sourceHash": "d5f09f6792b3c76e0d33",
+    "width": 820,
+    "height": 330,
+    "encoding": "lossless",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/c6966d16c20f4fe8a0b5.webp",
+        "bytes": 21098
+      },
+      {
+        "width": 640,
+        "src": "/optimized/704ed475835564843450.webp",
+        "bytes": 65090
+      },
+      {
+        "width": 820,
+        "src": "/optimized/24241608578e9ee1ba5e.webp",
+        "bytes": 94740
+      }
+    ]
+  },
+  "/blog/spectrograms/cover.webp": {
+    "sourceHash": "43722d9d64fbf2947698",
+    "width": 1200,
+    "height": 630,
+    "encoding": "lossless",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/76fdf139c7a59fcf74e4.webp",
+        "bytes": 16642
+      },
+      {
+        "width": 640,
+        "src": "/optimized/04eb10b0d1eef83fda8e.webp",
+        "bytes": 49738
+      },
+      {
+        "width": 960,
+        "src": "/optimized/2122c383e06a61140583.webp",
+        "bytes": 93594
+      },
+      {
+        "width": 1200,
+        "src": "/optimized/8c38f90c2f1db9405547.webp",
+        "bytes": 28138
+      }
+    ]
+  },
+  "/blog/spectrograms/spectrograms/pronunciation-04.webp": {
+    "sourceHash": "17ad0553cca376399db0",
+    "width": 960,
+    "height": 300,
+    "encoding": "lossless",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/9572f6bb4b0b896085d7.webp",
+        "bytes": 17376
+      },
+      {
+        "width": 640,
+        "src": "/optimized/d0450629545cdf2d075b.webp",
+        "bytes": 48962
+      },
+      {
+        "width": 960,
+        "src": "/optimized/9e6b50501c0b536622a5.webp",
+        "bytes": 85320
+      }
+    ]
+  },
   "/blog/transformer/blogTransformer.png": {
     "sourceHash": "40bdf15646485d216de9",
     "width": 1510,

@@ -306,7 +306,7 @@ export default async function BlogListWrapper() {
               id="recent-posts-heading"
               className="mt-2 text-pretty text-4xl font-semibold tracking-tighter text-neutral-950 sm:text-5xl"
             >
-              Technical Reports
+              Technical Reports &amp; Tutorials
             </h1>
           </div>
           <section
@@ -316,7 +316,7 @@ export default async function BlogListWrapper() {
             {/* <div className="flex flex-row justify-center items-center my-8"></div> */}
             {posts
               .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-              .filter(post => post.category === 'Technical Report')
+              .filter(post => post.category === 'Technical Report' || post.category === 'Tutorial')
               .map(post => (
                 <PostCard key={post.slug} post={post} />
               ))}

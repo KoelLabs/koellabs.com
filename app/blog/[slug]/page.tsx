@@ -69,7 +69,7 @@ export default async function PostPage({
         <main className="mx-auto relative">
           <div className="mx-auto absolute h-full flex justify-between z-[-1]"></div>
 
-          <article className="mx-auto w-full h-fit bg-neutral-50/20 border-b border-neutral-200 backdrop-blur-md relative overflow-hidden">
+          <article className="mx-auto w-full h-fit bg-neutral-50/20 border-b border-neutral-200 backdrop-blur-md relative flow-root overflow-clip">
             <post.content />
             <div className=" w-full h-[50px] overflow-hidden flex items-start justify-center bg-neutral-50 border-t absolute bottom-0 left-0 mt-12">
               <StripePattern />

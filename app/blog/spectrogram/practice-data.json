@@ -1,0 +1,687 @@
+[
+  {
+    "sentence": "Can I have a bag, please?",
+    "answer": "bag",
+    "image": "/blog/spectrograms/spectrograms/bag-01.webp",
+    "highlights": [
+      {
+        "start": 0.29911,
+        "end": 0.52778
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00496,
+        "end": 0.07292,
+        "correct": false
+      },
+      {
+        "start": 0.14137,
+        "end": 0.23413,
+        "correct": false
+      },
+      {
+        "start": 0.29911,
+        "end": 0.50818,
+        "correct": true
+      },
+      {
+        "start": 0.50818,
+        "end": 0.97222,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/bag-01.mp3"
+  },
+  {
+    "sentence": "Can I have water, please?",
+    "answer": "water",
+    "image": "/blog/spectrograms/spectrograms/water-02.webp",
+    "highlights": [
+      {
+        "start": 0.28235,
+        "end": 0.47206
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00637,
+        "end": 0.08627,
+        "correct": false
+      },
+      {
+        "start": 0.15343,
+        "end": 0.28235,
+        "correct": false
+      },
+      {
+        "start": 0.28235,
+        "end": 0.47206,
+        "correct": true
+      },
+      {
+        "start": 0.49657,
+        "end": 0.97451,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/water-02.mp3"
+  },
+  {
+    "sentence": "Can I have a quiet room, please?",
+    "answer": "quiet",
+    "image": "/blog/spectrograms/spectrograms/quiet-03.webp",
+    "highlights": [
+      {
+        "start": 0.26488,
+        "end": 0.43707
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00383,
+        "end": 0.06207,
+        "correct": false
+      },
+      {
+        "start": 0.12075,
+        "end": 0.20026,
+        "correct": false
+      },
+      {
+        "start": 0.26488,
+        "end": 0.43474,
+        "correct": true
+      },
+      {
+        "start": 0.43474,
+        "end": 0.58333,
+        "correct": false
+      },
+      {
+        "start": 0.58333,
+        "end": 0.98172,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/quiet-03.mp3"
+  },
+  {
+    "sentence": "Can we check the pronunciation?",
+    "answer": "pronunciation",
+    "image": "/blog/spectrograms/spectrograms/pronunciation-04.webp",
+    "highlights": [
+      {
+        "start": 0.40305,
+        "end": 0.98721
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00743,
+        "end": 0.08993,
+        "correct": false
+      },
+      {
+        "start": 0.08993,
+        "end": 0.17781,
+        "correct": false
+      },
+      {
+        "start": 0.17781,
+        "end": 0.34695,
+        "correct": false
+      },
+      {
+        "start": 0.34695,
+        "end": 0.37871,
+        "correct": false
+      },
+      {
+        "start": 0.40305,
+        "end": 0.98721,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/pronunciation-04.mp3"
+  },
+  {
+    "sentence": "Can you help me with my schedule?",
+    "answer": "schedule",
+    "image": "/blog/spectrograms/spectrograms/schedule-05.webp",
+    "highlights": [
+      {
+        "start": 0.53038,
+        "end": 0.99306
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00564,
+        "end": 0.07075,
+        "correct": false
+      },
+      {
+        "start": 0.16753,
+        "end": 0.27105,
+        "correct": false
+      },
+      {
+        "start": 0.27105,
+        "end": 0.35286,
+        "correct": false
+      },
+      {
+        "start": 0.42882,
+        "end": 0.52127,
+        "correct": false
+      },
+      {
+        "start": 0.53038,
+        "end": 0.99306,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/schedule-05.mp3"
+  },
+  {
+    "sentence": "Can we compare the two options?",
+    "answer": "options",
+    "image": "/blog/spectrograms/spectrograms/options-06.webp",
+    "highlights": [
+      {
+        "start": 0.55746,
+        "end": 0.97325
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00833,
+        "end": 0.09605,
+        "correct": false
+      },
+      {
+        "start": 0.09605,
+        "end": 0.16184,
+        "correct": false
+      },
+      {
+        "start": 0.35921,
+        "end": 0.4193,
+        "correct": false
+      },
+      {
+        "start": 0.45746,
+        "end": 0.52456,
+        "correct": false
+      },
+      {
+        "start": 0.55746,
+        "end": 0.97325,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/options-06.mp3"
+  },
+  {
+    "sentence": "Can we listen one more time?",
+    "answer": "listen",
+    "image": "/blog/spectrograms/spectrograms/listen-07.webp",
+    "highlights": [
+      {
+        "start": 0.20421,
+        "end": 0.4098
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00916,
+        "end": 0.10073,
+        "correct": false
+      },
+      {
+        "start": 0.10073,
+        "end": 0.17537,
+        "correct": false
+      },
+      {
+        "start": 0.20421,
+        "end": 0.4098,
+        "correct": true
+      },
+      {
+        "start": 0.53571,
+        "end": 0.60852,
+        "correct": false
+      },
+      {
+        "start": 0.60852,
+        "end": 1.0,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/listen-07.mp3"
+  },
+  {
+    "sentence": "Can we read it aloud?",
+    "answer": "aloud",
+    "image": "/blog/spectrograms/spectrograms/aloud-08.webp",
+    "highlights": [
+      {
+        "start": 0.45504,
+        "end": 0.72204
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.01206,
+        "end": 0.12171,
+        "correct": false
+      },
+      {
+        "start": 0.12171,
+        "end": 0.22478,
+        "correct": false
+      },
+      {
+        "start": 0.22478,
+        "end": 0.37856,
+        "correct": false
+      },
+      {
+        "start": 0.37856,
+        "end": 0.42325,
+        "correct": false
+      },
+      {
+        "start": 0.45504,
+        "end": 0.72204,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/aloud-08.mp3"
+  },
+  {
+    "sentence": "I think the context changes the meaning.",
+    "answer": "context",
+    "image": "/blog/spectrograms/spectrograms/context-09.webp",
+    "highlights": [
+      {
+        "start": 0.19587,
+        "end": 0.50712
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.08547,
+        "end": 0.16204,
+        "correct": false
+      },
+      {
+        "start": 0.19587,
+        "end": 0.49181,
+        "correct": true
+      },
+      {
+        "start": 0.49181,
+        "end": 0.67877,
+        "correct": false
+      },
+      {
+        "start": 0.7151,
+        "end": 0.84188,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/context-09.mp3"
+  },
+  {
+    "sentence": "Can we break it into parts?",
+    "answer": "parts",
+    "image": "/blog/spectrograms/spectrograms/parts-10.webp",
+    "highlights": [
+      {
+        "start": 0.53977,
+        "end": 0.96875
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.01042,
+        "end": 0.10511,
+        "correct": false
+      },
+      {
+        "start": 0.10511,
+        "end": 0.18182,
+        "correct": false
+      },
+      {
+        "start": 0.35322,
+        "end": 0.40672,
+        "correct": false
+      },
+      {
+        "start": 0.4465,
+        "end": 0.55161,
+        "correct": false
+      },
+      {
+        "start": 0.55161,
+        "end": 0.96875,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/parts-10.mp3"
+  },
+  {
+    "sentence": "Can we focus on the sound?",
+    "answer": "sound",
+    "image": "/blog/spectrograms/spectrograms/sound-11.webp",
+    "highlights": [
+      {
+        "start": 0.55063,
+        "end": 0.98342
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00896,
+        "end": 0.09857,
+        "correct": false
+      },
+      {
+        "start": 0.09857,
+        "end": 0.17697,
+        "correct": false
+      },
+      {
+        "start": 0.40099,
+        "end": 0.47401,
+        "correct": false
+      },
+      {
+        "start": 0.47401,
+        "end": 0.53539,
+        "correct": false
+      },
+      {
+        "start": 0.55063,
+        "end": 0.98342,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/sound-11.mp3"
+  },
+  {
+    "sentence": "Can we check the stress?",
+    "answer": "stress",
+    "image": "/blog/spectrograms/spectrograms/stress-12.webp",
+    "highlights": [
+      {
+        "start": 0.5026,
+        "end": 0.94896
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.01146,
+        "end": 0.11563,
+        "correct": false
+      },
+      {
+        "start": 0.11563,
+        "end": 0.21979,
+        "correct": false
+      },
+      {
+        "start": 0.24063,
+        "end": 0.39583,
+        "correct": false
+      },
+      {
+        "start": 0.39583,
+        "end": 0.4474,
+        "correct": false
+      },
+      {
+        "start": 0.5026,
+        "end": 0.94896,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/stress-12.mp3"
+  },
+  {
+    "sentence": "Can we make it more natural?",
+    "answer": "natural",
+    "image": "/blog/spectrograms/spectrograms/natural-13.webp",
+    "highlights": [
+      {
+        "start": 0.51357,
+        "end": 0.97965
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.01066,
+        "end": 0.10756,
+        "correct": false
+      },
+      {
+        "start": 0.10756,
+        "end": 0.17975,
+        "correct": false
+      },
+      {
+        "start": 0.30087,
+        "end": 0.37355,
+        "correct": false
+      },
+      {
+        "start": 0.37355,
+        "end": 0.48256,
+        "correct": false
+      },
+      {
+        "start": 0.51357,
+        "end": 0.97965,
+        "correct": true
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/natural-13.mp3"
+  },
+  {
+    "sentence": "Can I have a receipt, please?",
+    "answer": "receipt",
+    "image": "/blog/spectrograms/spectrograms/receipt-14.webp",
+    "highlights": [
+      {
+        "start": 0.30172,
+        "end": 0.53688
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00431,
+        "end": 0.0704,
+        "correct": false
+      },
+      {
+        "start": 0.13602,
+        "end": 0.22605,
+        "correct": false
+      },
+      {
+        "start": 0.30172,
+        "end": 0.52514,
+        "correct": true
+      },
+      {
+        "start": 0.52514,
+        "end": 0.98611,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/receipt-14.mp3"
+  },
+  {
+    "sentence": "Can I have the address, please?",
+    "answer": "address",
+    "image": "/blog/spectrograms/spectrograms/address-15.webp",
+    "highlights": [
+      {
+        "start": 0.34857,
+        "end": 0.56048
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00403,
+        "end": 0.06586,
+        "correct": false
+      },
+      {
+        "start": 0.13306,
+        "end": 0.25627,
+        "correct": false
+      },
+      {
+        "start": 0.25627,
+        "end": 0.31765,
+        "correct": false
+      },
+      {
+        "start": 0.34857,
+        "end": 0.55399,
+        "correct": true
+      },
+      {
+        "start": 0.55399,
+        "end": 0.9897,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/address-15.mp3"
+  },
+  {
+    "sentence": "Can I have coffee, please?",
+    "answer": "coffee",
+    "image": "/blog/spectrograms/spectrograms/coffee-16.webp",
+    "highlights": [
+      {
+        "start": 0.28314,
+        "end": 0.52509
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.00426,
+        "end": 0.0696,
+        "correct": false
+      },
+      {
+        "start": 0.13447,
+        "end": 0.24716,
+        "correct": false
+      },
+      {
+        "start": 0.28314,
+        "end": 0.51634,
+        "correct": true
+      },
+      {
+        "start": 0.51634,
+        "end": 0.97491,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/coffee-16.mp3"
+  },
+  {
+    "sentence": "As a next step, I would recommend a clearer next step.",
+    "answer": "next",
+    "image": "/blog/spectrograms/spectrograms/next-17.webp",
+    "highlights": [
+      {
+        "start": 0.08333,
+        "end": 0.1555
+      },
+      {
+        "start": 0.6869,
+        "end": 0.80918
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.08333,
+        "end": 0.1555,
+        "correct": true
+      },
+      {
+        "start": 0.16878,
+        "end": 0.28563,
+        "correct": false
+      },
+      {
+        "start": 0.53774,
+        "end": 0.66214,
+        "correct": false
+      },
+      {
+        "start": 0.6869,
+        "end": 0.77717,
+        "correct": true
+      },
+      {
+        "start": 0.77717,
+        "end": 0.99426,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/next-17.mp3"
+  },
+  {
+    "sentence": "Happy Cinco de Mayo! I hope today brings good food and good company.",
+    "answer": "good",
+    "image": "/blog/spectrograms/spectrograms/good-18.webp",
+    "highlights": [
+      {
+        "start": 0.57796,
+        "end": 0.62366
+      },
+      {
+        "start": 0.73835,
+        "end": 0.78875
+      }
+    ],
+    "candidates": [
+      {
+        "start": 0.0103,
+        "end": 0.08781,
+        "correct": false
+      },
+      {
+        "start": 0.43593,
+        "end": 0.50314,
+        "correct": false
+      },
+      {
+        "start": 0.57796,
+        "end": 0.62366,
+        "correct": true
+      },
+      {
+        "start": 0.73835,
+        "end": 0.78875,
+        "correct": true
+      },
+      {
+        "start": 0.78875,
+        "end": 1.0,
+        "correct": false
+      }
+    ],
+    "audio": "/blog/spectrograms/spectrograms/good-18.mp3"
+  }
+]

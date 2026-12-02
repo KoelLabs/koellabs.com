@@ -1,0 +1,368 @@
+[
+  {
+    "id": "01",
+    "word": "sheep",
+    "ipa": "ʃip",
+    "clue": "Look for a stretch of noise high in the plot. The vowel after it has one low band and another much higher up.",
+    "meaning": "An animal raised for its wool.",
+    "reading": "The noise at the start is /ʃ/, the sound spelled sh. The widely spaced bands that follow show /i/. The bands cut off when the lips close for /p/.",
+    "phonemes": [
+      {
+        "ipa": "ʃ",
+        "letters": [0, 1],
+        "start": 0.124,
+        "end": 0.305
+      },
+      {
+        "ipa": "i",
+        "letters": [2, 3],
+        "start": 0.305,
+        "end": 0.45
+      },
+      {
+        "ipa": "p",
+        "letters": [4],
+        "start": 0.45,
+        "end": 0.635
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "word": "cheap",
+    "ipa": "tʃip",
+    "clue": "Look for a brief burst that turns into a hiss. Dark vowel bands follow the hiss.",
+    "meaning": "It costs very little.",
+    "reading": "The burst and hiss together make /tʃ/, the sound spelled ch. The vowel /i/ has a low band and another much higher up. The bands cut off when the lips close for /p/.",
+    "phonemes": [
+      {
+        "ipa": "tʃ",
+        "letters": [0, 1],
+        "start": 0.156,
+        "end": 0.3
+      },
+      {
+        "ipa": "i",
+        "letters": [2, 3],
+        "start": 0.3,
+        "end": 0.43
+      },
+      {
+        "ipa": "p",
+        "letters": [4],
+        "start": 0.43,
+        "end": 0.628
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "word": "think",
+    "ipa": "θɪŋk",
+    "clue": "Look for faint noise at the start and a short vowel after it. Just before the last burst, look for a dark band low in the plot.",
+    "meaning": "To use your mind to reason or form an idea.",
+    "reading": "Air passing the tongue at the teeth makes the faint noise for /θ/. The vowel /ɪ/ follows. The low band after the vowel comes from /ŋ/. The last burst comes from releasing /k/.",
+    "phonemes": [
+      {
+        "ipa": "θ",
+        "letters": [0, 1],
+        "start": 0.145,
+        "end": 0.296
+      },
+      {
+        "ipa": "ɪ",
+        "letters": [2],
+        "start": 0.296,
+        "end": 0.419
+      },
+      {
+        "ipa": "ŋ",
+        "letters": [3],
+        "start": 0.419,
+        "end": 0.49
+      },
+      {
+        "ipa": "k",
+        "letters": [4],
+        "start": 0.49,
+        "end": 0.656
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "word": "light",
+    "ipa": "laɪt",
+    "clue": "Follow the dark bands in the middle of the plot. Their heights change during the vowel.",
+    "meaning": "What a lamp gives off.",
+    "reading": "The low band at the start leads from /l/ into /aɪ/. The two lowest vowel bands move as the tongue changes position. The vowel cuts off when the tongue blocks the air for /t/.",
+    "phonemes": [
+      {
+        "ipa": "l",
+        "letters": [0],
+        "start": 0.131,
+        "end": 0.236
+      },
+      {
+        "ipa": "aɪ",
+        "letters": [1, 2, 3],
+        "start": 0.236,
+        "end": 0.461
+      },
+      {
+        "ipa": "t",
+        "letters": [4],
+        "start": 0.461,
+        "end": 0.642
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "word": "white",
+    "ipa": "waɪt",
+    "clue": "Look for low bands at the start. Follow them upward as the vowel begins.",
+    "meaning": "The color of fresh snow.",
+    "reading": "Rounded lips give /w/ low bands. The bands shift into /aɪ/ as the mouth opens and the tongue moves. The vowel cuts off when the tongue blocks the air for /t/.",
+    "phonemes": [
+      {
+        "ipa": "w",
+        "letters": [0, 1],
+        "start": 0.124,
+        "end": 0.233
+      },
+      {
+        "ipa": "aɪ",
+        "letters": [2, 4],
+        "start": 0.233,
+        "end": 0.484
+      },
+      {
+        "ipa": "t",
+        "letters": [3],
+        "start": 0.484,
+        "end": 0.656
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "word": "cloth",
+    "ipa": "klɔθ",
+    "clue": "Find the short burst at the start and the faint noise after the vowel.",
+    "meaning": "A piece of woven fabric.",
+    "reading": "The burst comes from releasing /k/. The tongue then moves to make /l/ before the vowel. The faint noise at the end comes from air passing the tongue at the teeth for /θ/.",
+    "phonemes": [
+      {
+        "ipa": "k",
+        "letters": [0],
+        "start": 0.132,
+        "end": 0.203
+      },
+      {
+        "ipa": "l",
+        "letters": [1],
+        "start": 0.203,
+        "end": 0.264
+      },
+      {
+        "ipa": "ɔ",
+        "letters": [2],
+        "start": 0.264,
+        "end": 0.503
+      },
+      {
+        "ipa": "θ",
+        "letters": [3, 4],
+        "start": 0.503,
+        "end": 0.647
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "word": "stock",
+    "ipa": "stɑk",
+    "clue": "Look for a hiss followed by a brief gap and burst. After the vowel, look for another gap and burst.",
+    "meaning": "Merchandise a shop has on hand.",
+    "reading": "The high noise at the start is /s/. The gap and burst just before the vowel come from /t/. The strong bands mark /ɑ/, and the last burst comes from releasing /k/.",
+    "phonemes": [
+      {
+        "ipa": "s",
+        "letters": [0],
+        "start": 0.132,
+        "end": 0.249
+      },
+      {
+        "ipa": "t",
+        "letters": [1],
+        "start": 0.249,
+        "end": 0.309
+      },
+      {
+        "ipa": "ɑ",
+        "letters": [2],
+        "start": 0.309,
+        "end": 0.512
+      },
+      {
+        "ipa": "k",
+        "letters": [3, 4],
+        "start": 0.512,
+        "end": 0.665
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "word": "stuck",
+    "ipa": "stʌk",
+    "clue": "Look for a hiss, then a brief gap and burst. Focus on the heights of the dark vowel bands that follow.",
+    "meaning": "Unable to move or get free.",
+    "reading": "The opening hiss is /s/ and the next burst comes from /t/. The dark bands in the middle belong to /ʌ/, the vowel in cup. The last burst comes from releasing /k/.",
+    "phonemes": [
+      {
+        "ipa": "s",
+        "letters": [0],
+        "start": 0.195,
+        "end": 0.386
+      },
+      {
+        "ipa": "t",
+        "letters": [1],
+        "start": 0.386,
+        "end": 0.454
+      },
+      {
+        "ipa": "ʌ",
+        "letters": [2],
+        "start": 0.454,
+        "end": 0.624
+      },
+      {
+        "ipa": "k",
+        "letters": [3, 4],
+        "start": 0.624,
+        "end": 0.801
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "word": "thank",
+    "ipa": "θæŋk",
+    "clue": "Look for faint noise at the start. After the vowel, check for a low band before the last burst.",
+    "meaning": "To express gratitude.",
+    "reading": "The faint opening noise is /θ/. The strong bands that follow belong to /æ/, the vowel in cat. The low band after that comes from /ŋ/. The last burst comes from releasing /k/.",
+    "phonemes": [
+      {
+        "ipa": "θ",
+        "letters": [0, 1],
+        "start": 0.135,
+        "end": 0.277
+      },
+      {
+        "ipa": "æ",
+        "letters": [2],
+        "start": 0.277,
+        "end": 0.423
+      },
+      {
+        "ipa": "ŋ",
+        "letters": [3],
+        "start": 0.423,
+        "end": 0.505
+      },
+      {
+        "ipa": "k",
+        "letters": [4],
+        "start": 0.505,
+        "end": 0.656
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "word": "beige",
+    "ipa": "beɪʒ",
+    "clue": "Look for a brief release at the start, moving vowel bands in the middle, and a stretch of noise at the end.",
+    "meaning": "A pale sandy color.",
+    "reading": "The first release comes from /b/. The bands move as the mouth changes shape for /eɪ/. The noise at the end is /ʒ/, the middle consonant in measure.",
+    "phonemes": [
+      {
+        "ipa": "b",
+        "letters": [0],
+        "start": 0.145,
+        "end": 0.261
+      },
+      {
+        "ipa": "eɪ",
+        "letters": [1, 2],
+        "start": 0.261,
+        "end": 0.632
+      },
+      {
+        "ipa": "ʒ",
+        "letters": [3, 4],
+        "start": 0.632,
+        "end": 0.839
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "word": "choke",
+    "ipa": "tʃoʊk",
+    "clue": "Look for a burst that turns into a hiss. The vowel bands after it are relatively low in the plot.",
+    "meaning": "To have difficulty breathing because something blocks the airway.",
+    "reading": "The first burst and hiss together make /tʃ/. The bands move as the lips round for /oʊ/. They cut off when the back of the tongue blocks the air for /k/.",
+    "phonemes": [
+      {
+        "ipa": "tʃ",
+        "letters": [0, 1],
+        "start": 0.139,
+        "end": 0.273
+      },
+      {
+        "ipa": "oʊ",
+        "letters": [2, 4],
+        "start": 0.273,
+        "end": 0.469
+      },
+      {
+        "ipa": "k",
+        "letters": [3],
+        "start": 0.469,
+        "end": 0.646
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "word": "three",
+    "ipa": "θɹi",
+    "clue": "Look for noise at the start, then follow the dark vowel bands to the end.",
+    "meaning": "The number after two.",
+    "reading": "The noise at the start comes from /θ/. The bands shift as the mouth moves from /ɹ/ into /i/. The last dark bands belong to that vowel.",
+    "phonemes": [
+      {
+        "ipa": "θ",
+        "letters": [0, 1],
+        "start": 0.147,
+        "end": 0.285
+      },
+      {
+        "ipa": "ɹ",
+        "letters": [2],
+        "start": 0.285,
+        "end": 0.378
+      },
+      {
+        "ipa": "i",
+        "letters": [3, 4],
+        "start": 0.378,
+        "end": 0.673
+      }
+    ]
+  }
+]
