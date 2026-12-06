@@ -4,14 +4,16 @@ type Lesson = {
   id: string;
   title: string;
   body: ReactNode;
-  tryIt: string;
+  // Shown under the diagram, like a figure caption.
+  caption: string;
+  // Follows the diagram as more prose.
   detail: ReactNode;
 };
 
 export const lessons: Lesson[] = [
   {
     id: 'ipa',
-    title: 'The IPA map',
+    title: 'Writing sounds down',
     body: (
       <>
         <p>
@@ -30,7 +32,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Play /p/ and /b/ and listen to the releases. Then say /i/ as in fleece and /æ/ as in trap. Feel how much farther your jaw opens for /æ/.',
     detail: (
       <p>
@@ -61,7 +63,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Compare the two pronunciations of water and tomato. In water, focus on the middle consonant. In tomato, find the vowel in the second syllable.',
     detail: (
       <p>
@@ -90,7 +92,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Start the animation. Follow one dot, then follow a stripe of crowded dots. Pause to compare the spacing in the higher- and lower-pressure regions.',
     detail: (
       <p>
@@ -102,7 +104,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'waveform',
-    title: 'From air to waveform',
+    title: 'Waveforms',
     body: (
       <>
         <p>
@@ -123,7 +125,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Raise the frequency and listen for a higher pitch. Then change only the amplitude and compare the height of the peaks and the loudness.',
     detail: (
       <>
@@ -132,7 +134,7 @@ export const lessons: Lesson[] = [
           <em>sample</em>, and the <em>sample rate</em> is the number of samples taken each second.
           The{' '}
           <a
-            className="underline underline-offset-2"
+            className="text-sky-600 hover:underline"
             href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem"
           >
             Nyquist–Shannon sampling theorem
@@ -141,14 +143,14 @@ export const lessons: Lesson[] = [
           theory, you can reconstruct the waveform exactly if all its frequencies are below half the
           sample rate. That halfway point is called the <em>Nyquist frequency</em>.
         </p>
-        <p className="mt-2">
+        <p>
           At 16,000 samples per second, the Nyquist frequency is 8,000 Hz. A 10,000 Hz tone can
           produce the same samples as a 6,000 Hz tone, so the recording can show a 6,000 Hz tone
           that was never in the original signal. This is called <em>aliasing</em>. To prevent it,
           recorders use a filter before sampling to suppress frequencies at or above the Nyquist
           frequency.
         </p>
-        <p className="mt-2">
+        <p>
           Microphone distance and recording level also affect waveform height, so compare loudness
           only when you know how the recordings were made.
         </p>
@@ -157,7 +159,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'spectrum',
-    title: 'Inside a complex sound',
+    title: 'Spectra',
     body: (
       <>
         <p>
@@ -174,7 +176,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Turn off 400 Hz. Check which peak disappears from the spectrum, then look at how the combined waveform changes.',
     detail: (
       <p>
@@ -186,7 +188,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'spectrogram',
-    title: 'Stacking time',
+    title: 'From spectra to a spectrogram',
     body: (
       <>
         <p>
@@ -203,7 +205,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Move the slider from the side view to the spectrogram. Follow one ridge as it turns into a dark band.',
     detail: (
       <p>
@@ -217,7 +219,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'log-mel',
-    title: 'Wideband and log-mel',
+    title: 'Narrowband, wideband and log-mel',
     body: (
       <>
         <p>
@@ -242,7 +244,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'In the narrowband plot, find the thin lines in a vowel. Then use the wideband plot to find where a burst begins. All three plots use the same recording.',
     detail: (
       <p>
@@ -256,7 +258,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'formants',
-    title: 'The formant trick',
+    title: 'Formants',
     body: (
       <>
         <p>
@@ -274,7 +276,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Compare /i/ and /æ/ to see how F1 changes. Select /u/ to see another F2 position. Switch to the spectrogram and find the same frequency regions as bands across time.',
     detail: (
       <p>
@@ -287,7 +289,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'formant-practice',
-    title: 'Find the formants',
+    title: 'Reading formants',
     body: (
       <>
         <p>
@@ -303,7 +305,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Pick the closest F1 and F2 pair for each vowel. Use the frequency scale to check the heights of the bands.',
     detail: (
       <p>
@@ -316,7 +318,7 @@ export const lessons: Lesson[] = [
   },
   {
     id: 'signatures',
-    title: 'Sound signatures',
+    title: 'Consonants',
     body: (
       <>
         <p>
@@ -336,7 +338,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Compare the height of the noise for /s/ and /ʃ/. Then compare the brief release of /t/ with the longer noise after the release of /tʃ/.',
     detail: (
       <p>
@@ -361,31 +363,29 @@ export const lessons: Lesson[] = [
           several sounds. In <em>leaf</em>, <em>head</em>, and <em>break</em>, <em>ea</em> spells
           /i/, /ɛ/, and /eɪ/.
         </p>
-        <ol className="list-decimal space-y-3 pl-6">
-          <li>
-            <strong>Start with the consonants you can identify.</strong> Try <em>sh</em> for /ʃ/ and{' '}
-            <em>ng</em> for /ŋ/. For /k/ at the end of a one-syllable word, check the sound before
-            it. After a short vowel such as /æ/ in <em>back</em>, try <em>ck</em>. After another
-            consonant, as in <em>milk</em>, try <em>k</em>.
-          </li>
-          <li>
-            <strong>Read the vowel with what follows it.</strong> For /eɪ/, try <em>ai</em> before a
-            consonant, as in <em>train</em>, or <em>ay</em> at the end of a syllable, as in{' '}
-            <em>tray</em>. Two letters can also work together across a consonant. In <em>trade</em>,{' '}
-            <em>a</em> and the silent final <em>e</em> jointly spell /eɪ/. Several letters can spell
-            the unstressed “uh” /ə/, including <em>a</em> in <em>about</em> and <em>o</em> in{' '}
-            <em>lemon</em>, so keep more than one spelling in mind for that sound.
-          </li>
-          <li>
-            <strong>Check the whole word.</strong> Say each candidate and compare it with the sounds
-            you found. In the game, use the five-letter limit and the meaning clue. In a sentence,
-            use the words around it. <em>Mail</em> and <em>male</em> can both sound like /meɪl/. “I
-            dropped the /meɪl/ in the mailbox” tells you which spelling fits.
-          </li>
-        </ol>
+        <p>
+          Start with the consonants you can identify. Try <em>sh</em> for /ʃ/ and <em>ng</em> for
+          /ŋ/. For /k/ at the end of a one-syllable word, check the sound before it. After a short
+          vowel such as /æ/ in <em>back</em>, it is usually <em>ck</em>. After another consonant, as
+          in <em>milk</em>, it is <em>k</em>.
+        </p>
+        <p>
+          Then read the vowel together with what follows it. For /eɪ/, try <em>ai</em> before a
+          consonant, as in <em>train</em>, or <em>ay</em> at the end of a syllable, as in{' '}
+          <em>tray</em>. Two letters can also work together across a consonant. In <em>trade</em>,{' '}
+          <em>a</em> and the silent final <em>e</em> jointly spell /eɪ/. Several letters can spell
+          the unstressed “uh” /ə/, including <em>a</em> in <em>about</em> and <em>o</em> in{' '}
+          <em>lemon</em>, so keep more than one spelling in mind for that sound.
+        </p>
+        <p>
+          Finally, say each candidate and compare it with the sounds you found. In the game, the
+          five-letter limit and the meaning clue rule out most options. In a sentence, the words
+          around it do the same. <em>Mail</em> and <em>male</em> can both sound like /meɪl/, but “I
+          dropped the /meɪl/ in the mailbox” only fits one spelling.
+        </p>
       </>
     ),
-    tryIt:
+    caption:
       'Choose /eɪ/ in the sound picker and compare rain, day, and cape. Then switch to spellings and search for ch to see the different sounds those letters spell in chair, chef, and school.',
     detail: (
       <>
@@ -395,32 +395,34 @@ export const lessons: Lesson[] = [
           word ending can also keep its spelling across several pronunciations. The <em>-ed</em>{' '}
           ending is /t/ in <em>jumped</em>, /d/ in <em>called</em>, and /ɪd/ in <em>waited</em>.
         </p>
-        <p className="mt-2">
+        <p>
           In many North American accents, the middle consonant in both <em>writer</em> and{' '}
           <em>rider</em> can be the quick tap [ɾ]. Use the rest of the word and the sentence to
           decide between <em>t</em> and <em>d</em>.
         </p>
-        <p className="mt-2">
+        <p>
+          For more on these patterns, see{' '}
           <a
-            className="underline underline-offset-2"
+            className="text-sky-600 hover:underline"
             href="https://profiles.wustl.edu/en/publications/relationships-between-sounds-and-letters-in-english-monosyllables/"
           >
             Kessler and Treiman’s study of English sound–spelling patterns
-          </a>
-          {' · '}
+          </a>{' '}
+          and the{' '}
           <a
-            className="underline underline-offset-2"
+            className="text-sky-600 hover:underline"
             href="https://ufli.education.ufl.edu/wp-content/uploads/2022/01/UFLI-Scope-and-Sequence-5-21-2.pdf"
           >
             University of Florida Literacy Institute’s grapheme sequence
           </a>
+          .
         </p>
       </>
     ),
   },
   {
     id: 'find-the-word',
-    title: 'Find the word',
+    title: 'Finding a word in a sentence',
     body: (
       <>
         <p>
@@ -437,7 +439,7 @@ export const lessons: Lesson[] = [
         </p>
       </>
     ),
-    tryIt:
+    caption:
       'Choose the region that fits the word. Reveal the sentence to check your choice and listen to the full recording.',
     detail: (
       <p>
