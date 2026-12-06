@@ -6,9 +6,9 @@
 
 # Koel Labs - Website
 
-![Zizmor](https://github.com/KoelLabs/webapp/actions/workflows/zizmor.yml/badge.svg)
-![Gitleaks Secret Scanning](https://github.com/KoelLabs/webapp/actions/workflows/gitleaks.yml/badge.svg)
-[![Automatic Deploys](https://github.com/KoelLabs/webapp/actions/workflows/azure-static-web-apps-salmon-sky-0a6b6c10f.yml/badge.svg)](https://koellabs.com)
+![Zizmor](https://github.com/KoelLabs/koellabs.com/actions/workflows/zizmor.yml/badge.svg)
+![Gitleaks Secret Scanning](https://github.com/KoelLabs/koellabs.com/actions/workflows/gitleaks.yml/badge.svg)
+[![Automatic Deploys](https://github.com/KoelLabs/koellabs.com/actions/workflows/azure-static-web-apps-salmon-sky-0a6b6c10f.yml/badge.svg)](https://koellabs.com)
 
 The public website for Koel Labs. Speech practice and account features live in the [Slay Speech app](https://slayspeech.com).
 
