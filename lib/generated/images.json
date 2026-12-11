@@ -517,58 +517,58 @@
     ]
   },
   "/blog/spectrograms/cover.webp": {
-    "sourceHash": "f34d367f681b77f2ad97",
+    "sourceHash": "d574d54b5c3517e5d2b3",
     "width": 1600,
     "height": 900,
     "encoding": "lossless",
     "variants": [
       {
         "width": 320,
-        "src": "/optimized/ca2e1467c1deaf070fc5.webp",
-        "bytes": 3644
+        "src": "/optimized/3f3fda40e5dad60b2f36.webp",
+        "bytes": 24156
       },
       {
         "width": 640,
-        "src": "/optimized/f526066b754d8525cbba.webp",
-        "bytes": 10286
+        "src": "/optimized/946ee2444578b99b28e3.webp",
+        "bytes": 73480
       },
       {
         "width": 960,
-        "src": "/optimized/b9a79b146174fe21db07.webp",
-        "bytes": 19016
+        "src": "/optimized/77594d9a2ed83d3cc73c.webp",
+        "bytes": 124144
       },
       {
         "width": 1600,
-        "src": "/optimized/8f778f084f6053b81a7f.webp",
-        "bytes": 17762
+        "src": "/optimized/0baa85376fde8b424eed.webp",
+        "bytes": 41096
       }
     ]
   },
   "/blog/spectrograms/og.jpg": {
-    "sourceHash": "10f30fbec654baa304a1",
+    "sourceHash": "1e275d9f78f3fe8b54f2",
     "width": 1200,
     "height": 630,
     "encoding": "photo-q95",
     "variants": [
       {
         "width": 320,
-        "src": "/optimized/eb27f6bef5aa6da3d90d.webp",
-        "bytes": 3420
+        "src": "/optimized/39dcc42d967364539c4c.webp",
+        "bytes": 7976
       },
       {
         "width": 640,
-        "src": "/optimized/5e6bdb74e06a73e23dec.webp",
-        "bytes": 8696
+        "src": "/optimized/636a2393d767ab167096.webp",
+        "bytes": 18990
       },
       {
         "width": 960,
-        "src": "/optimized/daef6663572d728406ec.webp",
-        "bytes": 13726
+        "src": "/optimized/9384347be12f1acbe71b.webp",
+        "bytes": 31010
       },
       {
         "width": 1200,
-        "src": "/optimized/4faf32860338d54dae91.webp",
-        "bytes": 17276
+        "src": "/optimized/b772d1921eccb8cb18d8.webp",
+        "bytes": 39594
       }
     ]
   },
