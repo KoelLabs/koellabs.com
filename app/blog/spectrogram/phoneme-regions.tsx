@@ -73,13 +73,13 @@ export default function PhonemeRegions({
           return (
             <Fragment key={region.start}>
               <span
-                className="absolute inset-y-0.5 rounded-sm border-[1.5px] border-emerald-700 bg-emerald-400/15"
+                className="absolute inset-y-0 border-x border-dashed border-[#154063]/50 bg-white/20"
                 style={{ left: `${start * 100}%`, width: `${(end - start) * 100}%` }}
                 data-phoneme-region={region.ipa}
               />
               {width > 0 && (
                 <span
-                  className="absolute z-10 grid place-items-center whitespace-nowrap rounded-md border border-emerald-300 bg-emerald-50 text-[11px] font-semibold leading-none text-emerald-950 shadow-xs"
+                  className="absolute z-10 grid place-items-center whitespace-nowrap rounded-lg border border-neutral-200 bg-white text-[11px] font-medium leading-none text-black shadow-xs"
                   style={{
                     left: badgeLeft,
                     top: badgeGap + lane * (badgeHeight + badgeGap),
@@ -88,7 +88,12 @@ export default function PhonemeRegions({
                   }}
                   data-phoneme-label={region.ipa}
                 >
-                  /{region.ipa}/ → {phonemeSpelling(word, region.letters, '…')}
+                  <span>
+                    /{region.ipa}/{' '}
+                    <span className="text-neutral-500">
+                      {phonemeSpelling(word, region.letters, '…').toLowerCase()}
+                    </span>
+                  </span>
                 </span>
               )}
             </Fragment>
