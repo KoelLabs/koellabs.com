@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   imagePosition: 'center',
   socialImage: '/blog/spectrograms/og.jpg',
   summary:
-    'Guess a five-letter word from its log-mel spectrogram. Twelve interactive lessons explain how a recording becomes a plot and how to read its vowels and consonants. Later lessons connect those sounds to English spellings and find words in sentences. Play each recording to check your reading.',
+    'Our interactive guide teaches you to read log-mel spectrograms, from how a recording becomes a plot to where vowels, consonants, and English spellings show up in it, with a word puzzle to practice on.',
   category: 'Tutorial',
   tags: [],
 };
