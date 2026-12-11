@@ -2,7 +2,17 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Delete, Lightbulb, Volume2 } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowLeftRight,
+  ArrowRight,
+  Check,
+  Delete,
+  Lightbulb,
+  Shapes,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { Button } from '@/components/ui/base/button';
 import puzzles from './puzzles.json';
 import durations from './durations.json';
@@ -12,11 +22,16 @@ import { scoreGuess, type LetterMark } from './word-feedback';
 const media = '/blog/spectrograms/game';
 const limit = 6;
 const storageKey = 'koel-spectrogram-puzzle-v1';
+const symbolsKey = 'koel-spectrogram-puzzle-symbols';
 // Wordle's own tile colors.
-const marks: Record<LetterMark, { color: string; label: string }> = {
-  exact: { color: 'border-[#6aaa64] bg-[#6aaa64] text-white', label: 'In place' },
-  present: { color: 'border-[#c9b458] bg-[#c9b458] text-white', label: 'Elsewhere' },
-  absent: { color: 'border-[#787c7e] bg-[#787c7e] text-white', label: 'Absent' },
+const marks: Record<LetterMark, { color: string; label: string; Icon: typeof Check }> = {
+  exact: { color: 'border-[#6aaa64] bg-[#6aaa64] text-white', label: 'In place', Icon: Check },
+  present: {
+    color: 'border-[#c9b458] bg-[#c9b458] text-white',
+    label: 'Elsewhere',
+    Icon: ArrowLeftRight,
+  },
+  absent: { color: 'border-[#787c7e] bg-[#787c7e] text-white', label: 'Absent', Icon: X },
 };
 const keyRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 const rank: Record<LetterMark, number> = { absent: 0, present: 1, exact: 2 };
@@ -39,6 +54,8 @@ export default function SpectrogramGame() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [cursor, setCursor] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  // Accessibility mode: marks each scored letter with a symbol as well as a color.
+  const [symbols, setSymbols] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const submitting = useRef(false);
   const activePuzzle = useRef(0);
@@ -84,6 +101,11 @@ export default function SpectrogramGame() {
       }
     } catch {
       // The game works in memory when storage is unavailable.
+    }
+    try {
+      setSymbols(localStorage.getItem(symbolsKey) === 'on');
+    } catch {
+      // Defaults to colors only.
     }
     activePuzzle.current = next.index;
     setProgress(next);
@@ -274,14 +296,38 @@ export default function SpectrogramGame() {
           >
             Spectrogram Puzzle
           </h2>
-          <span className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-2 py-1.5 text-sm leading-4 font-medium tracking-tight text-nowrap text-black">
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full"
-              style={{ backgroundColor: won ? '#154063' : solved ? 'black' : '#3779B5' }}
-            />
-            {ready ? status : `${limit} guesses left`}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={symbols}
+              title={symbols ? 'Hide letter symbols' : 'Show letter symbols'}
+              onClick={() => {
+                const next = !symbols;
+                setSymbols(next);
+                try {
+                  localStorage.setItem(symbolsKey, next ? 'on' : 'off');
+                } catch {
+                  // The setting lasts for this visit only.
+                }
+              }}
+              className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-xl border px-2 text-sm leading-4 font-medium tracking-tight text-nowrap transition-colors ${
+                symbols
+                  ? 'border-black bg-black text-white hover:bg-neutral-800'
+                  : 'border-neutral-200 text-black hover:bg-neutral-100'
+              }`}
+            >
+              <Shapes aria-hidden="true" className="size-3.5" />
+              <span className="max-sm:sr-only">Symbols</span>
+            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-2 py-1.5 text-sm leading-4 font-medium tracking-tight text-nowrap text-black">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full"
+                style={{ backgroundColor: won ? '#154063' : solved ? 'black' : '#3779B5' }}
+              />
+              {ready ? status : `${limit} guesses left`}
+            </span>
+          </div>
         </div>
 
         <figure
@@ -370,7 +416,7 @@ export default function SpectrogramGame() {
                       <span
                         key={col}
                         aria-label={mark ? `${letters[col]}: ${marks[mark].label}` : undefined}
-                        className={`grid aspect-square place-items-center rounded-md border-2 text-xl font-bold uppercase sm:text-2xl ${
+                        className={`relative grid aspect-square place-items-center rounded-md border-2 text-xl font-bold uppercase sm:text-2xl ${
                           mark
                             ? marks[mark].color
                             : letters[col]
@@ -379,6 +425,9 @@ export default function SpectrogramGame() {
                         }`}
                       >
                         {letters[col]}
+                        {symbols && mark && (
+                          <MarkSymbol mark={mark} className="size-2.5 sm:size-3.5" />
+                        )}
                       </span>
                     );
                   })}
@@ -413,13 +462,14 @@ export default function SpectrogramGame() {
                         onClick={() => handleKey.current(letter)}
                         disabled={!ready}
                         aria-label={mark ? `${letter}, ${marks[mark].label.toLowerCase()}` : letter}
-                        className={`h-10 min-w-0 flex-1 rounded-md sm:h-11 text-sm font-bold uppercase ${
+                        className={`relative h-10 min-w-0 flex-1 rounded-md sm:h-11 text-sm font-bold uppercase ${
                           mark
                             ? marks[mark].color
                             : 'bg-neutral-200 text-black hover:bg-neutral-300'
                         }`}
                       >
                         {letter}
+                        {symbols && mark && <MarkSymbol mark={mark} className="size-2.5" />}
                       </button>
                     );
                   })}
@@ -453,7 +503,10 @@ export default function SpectrogramGame() {
                   <>
                     You have six tries to guess the word. Green letters are in the right spot, and
                     yellow letters belong somewhere else in the word. When all the letters for a
-                    sound turn green, the spectrogram marks where that sound is.
+                    sound turn green, the spectrogram marks where that sound is.{' '}
+                    {symbols
+                      ? 'With symbols on, ✓ is the right spot, ↔ is somewhere else, and × is not in the word.'
+                      : 'Turn on Symbols to mark each letter with a shape as well as a color.'}
                   </>
                 ) : (
                   <>
@@ -529,5 +582,17 @@ export default function SpectrogramGame() {
         </div>
       </div>
     </section>
+  );
+}
+
+// A small corner symbol so a letter's result does not depend on color alone.
+function MarkSymbol({ mark, className }: { mark: LetterMark; className: string }) {
+  const { Icon } = marks[mark];
+  return (
+    <Icon
+      aria-hidden="true"
+      strokeWidth={3}
+      className={`pointer-events-none absolute top-0.5 right-0.5 ${className}`}
+    />
   );
 }
