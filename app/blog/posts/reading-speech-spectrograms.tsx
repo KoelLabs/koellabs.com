@@ -25,6 +25,8 @@ export const metadata: Metadata = {
 };
 
 const linkClass = 'text-sky-600 hover:underline';
+// Breaks a figure out of the text column to the full width of the puzzle card.
+const wideFigure = 'lg:mx-[calc((48rem_-_min(100vw_-_4rem,68rem))/2)]';
 
 export default function PostBody() {
   return (
@@ -83,9 +85,14 @@ export default function PostBody() {
                 {lesson.title}
               </h2>
               <div className="space-y-4">{lesson.body}</div>
-              <figure className="my-8">
+              <figure className={`my-8 ${lesson.id === 'ipa' ? wideFigure : ''}`}>
                 {lesson.id === 'sound-to-spelling' ? (
                   <SpellingExplorer />
+                ) : lesson.id === 'ipa' ? (
+                  <div className="grid gap-4">
+                    <LessonLab id="ipa-consonants" last={false} />
+                    <LessonLab id="ipa-vowels" last={false} />
+                  </div>
                 ) : (
                   <LessonLab id={lesson.id} last={index === lessons.length - 1} />
                 )}

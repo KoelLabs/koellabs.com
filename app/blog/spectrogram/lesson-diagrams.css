@@ -30,23 +30,88 @@
   .spectrogram-panel {
     background: #fff;
     border: 1px solid var(--lab-border);
-    border-radius: 1rem;
+    border-radius: 1.5rem;
     min-width: 0;
   }
 
   .spectrogram-stage {
-    padding: clamp(0.75rem, 3cqi, 1.5rem);
+    padding: clamp(1rem, 3cqi, 1.5rem);
+  }
+
+  /* Concentric with the card: 1.5rem outer radius = 1rem inset radius + 0.5rem gutter. */
+  .spectrogram-panel:has(.lab-sheet) {
+    border-radius: 1.5rem;
+  }
+
+  .spectrogram-stage:has(> .lab-sheet) {
+    padding: 0.5rem;
+  }
+
+  /* The playing symbol is already highlighted, so the status line is for screen readers only. */
+  .spectrogram-panel:has(.lab-sheet) [data-lesson-status] {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .lab-sheet {
+    --inset-pad: clamp(1rem, 2.5cqi, 1.25rem);
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .lab-intro {
+    padding: calc(var(--inset-pad) - 0.25rem) calc(var(--inset-pad) + 1px) 0.5rem;
+  }
+
+  .spectrogram-stage .lab-subheading {
+    color: var(--lab-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 0.5rem calc(var(--inset-pad) + 1px);
+    line-height: 1.25rem;
+  }
+
+  .lab-intro p {
+    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+  }
+
+  .lab-inset {
+    background: var(--lab-surface);
+    border: 1px solid var(--lab-border);
+    border-radius: 1rem;
+    min-width: 0;
+    padding: var(--inset-pad);
+  }
+
+  .lab-definitions {
+    color: var(--lab-muted);
+    display: grid;
+    font-size: 0.875rem;
+    gap: 0.5rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+
+  .lab-definitions strong {
+    color: var(--lab-text);
+    font-weight: 600;
   }
 
   .spectrogram-stage:has(> .stack-lab) {
-    border-radius: calc(1rem - 1px);
+    border-radius: calc(1.5rem - 1px);
     overflow: clip;
     padding: 0;
   }
 
   [data-lesson-status] {
     background: var(--lab-surface);
-    border-radius: 0 0 calc(1rem - 1px) calc(1rem - 1px);
+    border-radius: 0 0 calc(1.5rem - 1px) calc(1.5rem - 1px);
     border-top: 1px solid var(--lab-border);
     color: var(--lab-muted);
     font-size: 0.75rem;
@@ -106,16 +171,16 @@
   }
 
   :is(
-    .pressure-controls button,
-    .wave-controls button,
-    .formant-view-bar button,
-    [data-formant-options] button,
-    .formant-next-question,
-    .pattern-tabs button,
-    .pattern-example-buttons button,
-    [data-pattern-quiz-options] button,
-    .endless-actions button
-  ) {
+      .pressure-controls button,
+      .wave-controls button,
+      .formant-view-bar button,
+      [data-formant-options] button,
+      .formant-next-question,
+      .pattern-tabs button,
+      .pattern-example-buttons button,
+      [data-pattern-quiz-options] button,
+      .endless-actions button
+    ) {
     background: #fff;
     border: 1px solid var(--lab-border);
     border-radius: 0.75rem;
@@ -139,27 +204,16 @@
       [data-pattern-quiz-options] button,
       .endless-actions button
     ):hover:not(:disabled, [aria-pressed='true']) {
-    background: var(--lab-surface);
-    border-color: var(--lab-axis);
+    background: #f5f5f5;
   }
 
-  :is(
-    .pressure-controls button,
-    .wave-controls button,
-    .formant-next-question,
-    [data-endless-next]
-  ) {
+  :is(.formant-next-question, [data-endless-next]) {
     background: var(--lab-text);
     border-color: var(--lab-text);
     color: #fff;
   }
 
-  :is(
-      .pressure-controls button,
-      .wave-controls button,
-      .formant-next-question,
-      [data-endless-next]
-    ):hover:not(:disabled) {
+  :is(.formant-next-question, [data-endless-next]):hover:not(:disabled) {
     background: #404040;
     border-color: #404040;
     color: #fff;
@@ -170,8 +224,13 @@
   }
 
   :is(.formant-view-bar, .pattern-tabs, .pattern-example-buttons) button[aria-pressed='true'],
-  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button).is-sounding,
   .formant-vowel-plot button.is-active {
+    background: var(--lab-text);
+    border-color: var(--lab-text);
+    color: #fff;
+  }
+
+  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button).is-sounding {
     background: var(--lab-blue-soft);
     border-color: var(--lab-blue);
     color: var(--lab-navy);
@@ -190,22 +249,14 @@
   }
 
   /* IPA and the dialect comparison. */
-  .ipa-chart-intro p,
-  .ipa-vowel-layout h4 + p {
-    margin: 0.375rem 0 0.875rem;
-  }
-
   .ipa-table-scroll {
     overflow-x: auto;
-    padding: 0.25rem;
-    margin: -0.25rem;
   }
 
   .ipa-consonant-grid {
-    border-bottom: 1px solid var(--lab-border);
     display: grid;
-    grid-template-columns: 6.25rem repeat(8, minmax(4.25rem, 1fr));
-    min-width: 42.25rem;
+    grid-template-columns: 6.75rem repeat(8, minmax(5.75rem, 1fr));
+    min-width: 52.75rem;
   }
 
   .ipa-corner,
@@ -220,28 +271,33 @@
   .ipa-corner,
   .ipa-place {
     color: var(--lab-muted);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    padding: 0.25rem 0;
+    padding: 0 0.25rem 0.625rem;
     text-align: center;
+  }
+
+  .ipa-corner {
+    justify-content: flex-start;
+    padding-inline: 0;
   }
 
   .ipa-manner,
   .ipa-cell {
     border-top: 1px solid var(--lab-border);
-    min-height: 2.25rem;
+    min-height: 2.75rem;
   }
 
   .ipa-manner {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 600;
     justify-content: flex-start;
-    padding: 0.25rem 0.5rem;
   }
 
+  .ipa-place,
   .ipa-cell {
     border-inline-start: 1px solid var(--lab-border);
-    gap: 0.125rem;
+    gap: 0.25rem;
   }
 
   .ipa-symbol,
@@ -261,64 +317,17 @@
   }
 
   .ipa-symbol {
+    background: transparent;
     border-color: transparent;
     border-radius: 0.375rem;
-    font-size: 1.0625rem;
-    height: 1.875rem;
-    min-width: 1.75rem;
+    font-size: 1.25rem;
+    height: 2.125rem;
+    min-width: 2rem;
     padding: 0 0.125rem;
   }
 
-  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button):hover:not(:disabled) {
-    background: var(--lab-blue-soft);
-    border-color: var(--lab-blue-border);
-    color: var(--lab-navy);
-  }
-
-  .ipa-consonant-glossary {
-    display: grid;
-    font-size: 0.75rem;
-    gap: 0.875rem;
-    margin-top: 1rem;
-  }
-
-  .ipa-consonant-glossary > div > b,
-  .ipa-plain-definitions b {
-    font-weight: 600;
-  }
-
-  .ipa-consonant-glossary > div > div {
-    display: grid;
-    gap: 0.375rem 0.75rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 0.375rem;
-  }
-
-  .ipa-consonant-glossary span,
-  .ipa-plain-definitions span {
-    color: var(--lab-muted);
-  }
-
-  .ipa-consonant-glossary strong,
-  .ipa-plain-definitions b {
-    color: var(--lab-text);
-  }
-
-  .ipa-vowel-layout {
-    align-items: start;
-    border-top: 1px solid var(--lab-border);
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-  }
-
-  .ipa-plain-definitions {
-    display: grid;
-    font-size: 0.75rem;
-    gap: 0.375rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  :is(.ipa-symbol, .ipa-vowel, .formant-vowel-plot button):hover:not(:disabled, .is-active) {
+    background: #f5f5f5;
   }
 
   .ipa-vowel-chart,
@@ -330,7 +339,7 @@
   .ipa-vowel-chart {
     border-top: 1px solid var(--lab-axis);
     margin: 1.25rem 0 0 2.125rem;
-    min-height: 16rem;
+    min-height: 18rem;
   }
 
   .ipa-vowel,
@@ -341,11 +350,13 @@
   }
 
   .ipa-vowel {
+    border-radius: 0.625rem;
     flex-direction: column;
-    height: 2.5rem;
+    gap: 0.125rem;
     left: var(--left);
+    min-width: 3rem;
+    padding: 0.375rem 0.5rem;
     top: var(--top);
-    width: 2.5rem;
   }
 
   .ipa-vowel b {
@@ -399,14 +410,11 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .ipa-word-examples article,
-  .pressure-takeaway-grid article,
-  .formant-reading > div {
+  .ipa-word-examples article {
     min-width: 0;
   }
 
-  .ipa-word-examples :is(span, strong),
-  .formant-reading :is(span, strong, small) {
+  .ipa-word-examples :is(span, strong) {
     display: block;
   }
 
@@ -414,14 +422,12 @@
     font-weight: 600;
   }
 
-  .ipa-word-examples strong,
-  .formant-reading strong {
-    color: var(--lab-navy);
-    font-weight: 600;
+  .ipa-word-examples strong {
+    color: var(--lab-text);
+    font-weight: 500;
   }
 
-  .ipa-word-examples p,
-  .pressure-takeaway-grid p {
+  .ipa-word-examples p {
     font-size: 0.8125rem;
     margin-top: 0.25rem;
   }
@@ -439,7 +445,7 @@
     gap: 0.625rem;
     grid-template-columns: minmax(5rem, 0.75fr) repeat(2, minmax(5.5rem, 1fr)) minmax(6rem, 1fr);
     min-width: 24.5rem;
-    padding: 0.6875rem 0.75rem;
+    padding: 0.6875rem 0;
   }
 
   .dialect-row:last-child {
@@ -447,7 +453,8 @@
   }
 
   .dialect-head {
-    background: var(--lab-surface);
+    color: var(--lab-muted);
+    font-size: 0.75rem;
     font-weight: 600;
   }
 
@@ -456,11 +463,9 @@
     font-size: inherit;
   }
 
-  .spectrogram-callout {
-    border-inline-start: 2px solid var(--lab-blue-border);
-    color: var(--lab-navy);
-    margin-top: 1rem;
-    padding-inline-start: 0.75rem;
+  .lab-note {
+    font-size: 0.8125rem;
+    margin-top: 0.75rem;
   }
 
   /* Pressure, waveform, and spectrum controls. */
@@ -488,9 +493,37 @@
     padding-block: 0.625rem;
   }
 
-  .pressure-controls,
   .stack-rotation-control {
     border-top: 1px solid var(--lab-border);
+  }
+
+  /* Play buttons match the site's outline button: 36px tall, rounded-xl, icon + label. */
+  :is(.pressure-controls, .wave-controls) button {
+    align-items: center;
+    display: inline-flex;
+    font-size: 0.875rem;
+    gap: 0.375rem;
+    height: 2.25rem;
+    justify-content: center;
+    padding: 0 0.875rem 0 0.75rem;
+  }
+
+  /* The one main action in these labs stays dark for contrast. */
+  :is(.pressure-controls, .wave-controls) button {
+    background: var(--lab-text);
+    border-color: var(--lab-text);
+    color: #fff;
+  }
+
+  :is(.pressure-controls, .wave-controls) button:hover:not(:disabled) {
+    background: #404040;
+    border-color: #404040;
+  }
+
+  .pressure-controls {
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    padding-block: 0;
   }
 
   .pressure-controls span {
@@ -521,14 +554,42 @@
     background: var(--pressure-baseline);
   }
 
-  .pressure-takeaway-grid,
   .formant-reading {
     border-top: 1px solid var(--lab-border);
-    display: grid;
-    gap: 0.75rem 1rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-top: 0.875rem;
     padding-top: 0.875rem;
+  }
+
+  .spectrogram-stage .formant-values {
+    align-items: baseline;
+    color: var(--lab-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .formant-values strong {
+    color: var(--lab-text);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-right: -0.875rem;
+  }
+
+  .formant-values b {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .formant-values .is-f1 b {
+    color: var(--lab-f1);
+  }
+
+  .formant-values .is-f2 b {
+    color: var(--lab-f2);
+  }
+
+  .formant-reading .lab-note {
+    margin-top: 0.25rem;
   }
 
   .wave-controls {
@@ -600,14 +661,6 @@
     transform: translateX(-50%);
   }
 
-  .spectrogram-equation {
-    font-size: 0.75rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.25rem 1rem;
-    margin-top: 0.75rem;
-  }
-
   .spectrum-picker {
     gap: 0.375rem;
     padding-top: 0;
@@ -629,17 +682,32 @@
   }
 
   .spectrum-picker label:hover {
-    background: var(--lab-surface);
-    border-color: var(--lab-axis);
+    background: #f5f5f5;
+  }
+
+  .spectrum-picker label {
+    color: var(--lab-muted);
   }
 
   .spectrum-picker label:has(:checked) {
-    background: var(--lab-blue-soft);
-    border-color: var(--lab-blue-border);
+    border-color: var(--lab-text);
+    color: var(--lab-text);
+  }
+
+  .spectrum-picker label:not(:has(:checked)) span::before {
+    background: var(--lab-axis);
+  }
+
+  .spectrum-picker label:has(:focus-visible) {
+    outline: 2px solid var(--lab-blue);
+    outline-offset: 2px;
   }
 
   .spectrum-picker input {
-    accent-color: var(--tone);
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+    width: 1px;
   }
 
   .spectrum-picker label:nth-child(1) {
@@ -673,6 +741,10 @@
     min-width: 0;
     padding: 0.625rem 0.75rem 1.625rem;
     position: relative;
+  }
+
+  .spectrum-grid figure:first-child {
+    padding-left: 0;
   }
 
   .spectrum-grid figure + figure {
@@ -710,6 +782,11 @@
   .mel-comparison figure + figure {
     border-top: 1px solid var(--lab-border);
     padding-top: 1rem;
+  }
+
+  .mel-comparison figcaption b,
+  .log-mel-example figcaption b {
+    font-weight: 600;
   }
 
   .mel-comparison figcaption span {
@@ -798,21 +875,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .formant-view-bar {
+  .formant-lab .formant-view-bar {
     align-items: flex-start;
     display: flex;
     flex-wrap: wrap;
     gap: 0.375rem;
     justify-content: space-between;
-    margin-bottom: 0.5rem;
-  }
-
-  .formant-view-bar [data-formant-view-caption] {
-    align-self: center;
-    color: var(--lab-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    margin: 0;
+    margin-bottom: 1rem;
   }
 
   .formant-view-bar > div {
@@ -854,13 +923,11 @@
     inset-inline-start: auto;
   }
 
-  .formant-band.is-f1,
-  .formant-reading > div:nth-child(2) strong {
+  .formant-band.is-f1 {
     color: var(--lab-f1);
   }
 
-  .formant-band.is-f2,
-  .formant-reading > div:nth-child(3) strong {
+  .formant-band.is-f2 {
     color: var(--lab-f2);
   }
 
@@ -890,16 +957,6 @@
     width: 3.25rem;
   }
 
-  .formant-reading :is(span, small) {
-    color: var(--lab-muted);
-    font-size: 0.75rem;
-  }
-
-  .formant-reading strong {
-    font-size: 1.125rem;
-    font-variant-numeric: tabular-nums;
-  }
-
   .formant-quiz {
     align-items: start;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -909,12 +966,10 @@
     height: clamp(14rem, 32cqi, 16rem);
   }
 
-  .formant-quiz-copy > span,
-  .pattern-check-heading > span,
-  .pattern-unit [data-pattern-kicker] {
-    color: var(--lab-navy);
+  .formant-quiz-copy > span {
+    color: var(--lab-muted);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .formant-quiz-copy h4,
@@ -950,18 +1005,19 @@
 
   /* Sound categories and word-region practice. */
   .pattern-tabs {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.375rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pattern-tabs button {
-    padding-inline: 0.375rem;
   }
 
   .pattern-unit {
     align-items: start;
-    margin-top: 0.875rem;
+    gap: 1.25rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .pattern-example-buttons {
+    margin-top: 1rem;
   }
 
   .pattern-spectrogram {
@@ -984,7 +1040,7 @@
     font-size: 0.8125rem;
     line-height: 1.5;
     list-style: disc;
-    margin: 0.5rem 0 0.75rem;
+    margin: 0.625rem 0 0;
     padding-left: 1.125rem;
   }
 
@@ -994,12 +1050,17 @@
 
   .pattern-check {
     border-top: 1px solid var(--lab-border);
-    margin-top: 1.25rem;
-    padding-top: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
   }
 
   .pattern-check-heading {
-    margin-bottom: 0.625rem;
+    margin-bottom: 1rem;
+  }
+
+  .pattern-check-body {
+    align-items: start;
+    gap: 1rem 1.5rem;
   }
 
   .pattern-quiz-spectrogram {
@@ -1009,6 +1070,10 @@
   .pattern-check [data-pattern-quiz-options] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 0;
+  }
+
+  .spectrogram-stage .endless-title {
+    margin-bottom: 0.5rem;
   }
 
   .endless-score {
@@ -1119,20 +1184,53 @@
     color: var(--lab-error);
   }
 
+  /* Below desktop width the sound tabs scroll sideways and the plot sits above its notes. */
+  @container (max-width: 46rem) {
+    .pattern-unit,
+    .pattern-check-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pattern-tabs {
+      flex-wrap: nowrap;
+      margin-inline: calc(-1 * clamp(1rem, 3cqi, 1.5rem));
+      overflow-x: auto;
+      padding-inline: clamp(1rem, 3cqi, 1.5rem);
+      scrollbar-width: none;
+    }
+
+    .pattern-tabs button {
+      flex: none;
+    }
+
+    .pattern-spectrogram,
+    .pattern-quiz-spectrogram {
+      height: clamp(11rem, 36cqi, 16rem);
+    }
+
+    .pattern-check [data-pattern-quiz-options] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   @container (max-width: 37rem) {
-    .ipa-vowel-layout,
+    .ipa-vowel {
+      gap: 0;
+      min-width: 2.375rem;
+      padding: 0.25rem 0.3125rem;
+    }
+
+    .ipa-vowel small {
+      font-size: 0.5rem;
+    }
+
     .formant-lab,
-    .formant-quiz,
-    .pattern-unit {
+    .formant-quiz {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .formant-quiz-visual {
       height: clamp(12rem, 57cqi, 15rem);
-    }
-
-    .pattern-spectrogram {
-      height: clamp(11rem, 50cqi, 14rem);
     }
 
     .wave-controls {
@@ -1145,16 +1243,13 @@
   }
 
   @container (max-width: 27rem) {
-    .pressure-takeaway-grid,
-    .spectrogram-equation,
     .spectrum-grid,
     .pattern-check-body {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .ipa-consonant-glossary > div > div,
     .ipa-word-examples,
-    .pattern-tabs {
+    .pattern-check [data-pattern-quiz-options] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1184,14 +1279,6 @@
 
     .stack-rotation-control span:last-child {
       text-align: right;
-    }
-
-    .formant-reading {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .formant-reading > div:first-child {
-      grid-column: 1 / -1;
     }
   }
 

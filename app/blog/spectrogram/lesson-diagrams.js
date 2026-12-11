@@ -124,12 +124,12 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
     { symbol: 'eɪ', example: 'face', left: 20, top: 42, f1: 405, f2: 2080 },
     { symbol: 'ɛ', example: 'dress', left: 31, top: 56, f1: 600, f2: 1930 },
     { symbol: 'æ', example: 'trap', left: 39, top: 80, f1: 860, f2: 1550 },
-    { symbol: 'ʌ', example: 'strut', left: 56, top: 62, f1: 680, f2: 1310 },
+    { symbol: 'ʌ', example: 'strut', left: 56, top: 65, f1: 680, f2: 1310 },
     { symbol: 'ɑ', example: 'palm', left: 82, top: 80, f1: 830, f2: 1170 },
     { symbol: 'ɔ', example: 'thought', left: 84, top: 57, f1: 560, f2: 820 },
-    { symbol: 'oʊ', example: 'goat', left: 79, top: 40, f1: 430, f2: 980 },
-    { symbol: 'ʊ', example: 'foot', left: 69, top: 29, f1: 400, f2: 1100 },
-    { symbol: 'ə', example: 'about', left: 55, top: 47, f1: 500, f2: 1500 },
+    { symbol: 'oʊ', example: 'goat', left: 80, top: 42, f1: 430, f2: 980 },
+    { symbol: 'ʊ', example: 'foot', left: 68, top: 27, f1: 400, f2: 1100 },
+    { symbol: 'ə', example: 'about', left: 55, top: 45, f1: 500, f2: 1500 },
     { symbol: 'u', example: 'goose', left: 77, top: 12, f1: 330, f2: 1260 },
   ];
 
@@ -257,7 +257,7 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
     context.restore();
   }
 
-  function renderIpaLesson() {
+  function renderIpaLesson(part) {
     const headers = consonantPlaces
       .map(function (place) {
         return '<span class="ipa-place">' + place + '</span>';
@@ -321,34 +321,70 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       })
       .join('');
 
-    stage.innerHTML =
-      '<div class="ipa-chart-block">' +
-      '<div class="ipa-chart-intro"><h4>Consonants</h4><p>In each pair, the left sound is voiceless and the right sound is voiced. Select a symbol to hear it.</p></div>' +
-      '<div class="ipa-table-scroll" role="region" aria-label="English consonant chart" tabindex="0"><div class="ipa-consonant-grid">' +
+    const intro = (name, text) => '<div class="lab-intro"><h4>' + name + '</h4><p>' + text + '</p></div>';
+    const definitions = items =>
+      '<div class="lab-definitions">' +
+      items
+        .map(([term, text]) => '<span><strong>' + term + '</strong> ' + text + '</span>')
+        .join('') +
+      '</div>';
+    const consonantChart =
+      '<div class="lab-sheet">' +
+      intro(
+        'Consonants',
+        'In each pair, the left sound is voiceless and the right sound is voiced. Select a symbol to hear it.'
+      ) +
+      '<div class="lab-inset ipa-table-inset"><div class="ipa-table-scroll" role="region" aria-label="English consonant chart" tabindex="0"><div class="ipa-consonant-grid">' +
       '<span class="ipa-corner">How / where</span>' +
       headers +
       rows +
-      '</div></div>' +
-      '<div class="ipa-consonant-glossary">' +
-      '<div><b>How air moves</b><div><span><strong style="font-weight:700">Plosive</strong> Air stops, then releases.</span><span><strong style=\"font-weight:700\">Fricative</strong> Air hisses through a gap.</span><span><strong style=\"font-weight:700\">Nasal</strong> Air through the nose.</span><span><strong style="font-weight:700">Affricate</strong> A stop releases into a hiss.</span><span><strong style="font-weight:700">Approximant</strong> Air flows smoothly through a narrow gap.</span><span><strong style="font-weight:700">Lateral</strong> Air flows around the sides of the tongue.</span><span><strong style=\"font-weight:700\">Tap</strong> Quick tongue touch.</span>' +
-      '<span><strong>Voicing</strong> Voiced /b/ has vocal-fold vibration. Voiceless /p/ has none.</span></div></div>' +
-      '<div><b>Where it happens</b><div><span><strong style="font-weight:700">Bilabial</strong> Both lips.</span><span><strong style="font-weight:700">Labiodental</strong> Bottom lip to top teeth.</span><span><strong style=\"font-weight:700\">Dental</strong> Tongue at teeth.</span><span><strong style=\"font-weight:700\">Alveolar</strong> Tongue at the ridge behind the upper teeth.</span><span><strong style="font-weight:700">Postalveolar</strong> Tongue just behind that ridge.</span><span><strong style="font-weight:700">Palatal</strong> Middle of the tongue at the hard roof of the mouth.</span><span><strong style=\"font-weight:700\">Velar</strong> Back of the tongue at the soft roof of the mouth.</span><span><strong style=\"font-weight:700\">Glottal</strong> At the opening between the vocal folds.</span></div></div>' +
+      '</div></div></div>' +
+      '<h5 class="lab-subheading">How air moves</h5>' +
+      '<div class="lab-inset">' +
+      definitions([
+        ['Plosive', 'Air stops, then releases.'],
+        ['Fricative', 'Air hisses through a gap.'],
+        ['Nasal', 'Air flows through the nose.'],
+        ['Affricate', 'A stop releases into a hiss.'],
+        ['Approximant', 'Air flows smoothly through a narrow gap.'],
+        ['Lateral', 'Air flows around the sides of the tongue.'],
+        ['Tap', 'The tongue touches the ridge once, quickly.'],
+        ['Voicing', 'Voiced /b/ has vocal-fold vibration. Voiceless /p/ has none.'],
+      ]) +
       '</div>' +
+      '<h5 class="lab-subheading">Where it happens</h5>' +
+      '<div class="lab-inset">' +
+      definitions([
+        ['Bilabial', 'Both lips.'],
+        ['Labiodental', 'Bottom lip to top teeth.'],
+        ['Dental', 'Tongue at the teeth.'],
+        ['Alveolar', 'Tongue at the ridge behind the upper teeth.'],
+        ['Postalveolar', 'Tongue just behind that ridge.'],
+        ['Palatal', 'Middle of the tongue at the hard roof of the mouth.'],
+        ['Velar', 'Back of the tongue at the soft roof of the mouth.'],
+        ['Glottal', 'At the opening between the vocal folds.'],
+      ]) +
       '</div>' +
-      '<div class="ipa-vowel-layout">' +
-      '<div><h4>Vowels</h4><p>Choose a vowel to hear how tongue position and jaw opening change its sound.</p>' +
-      '<div class="ipa-plain-definitions">' +
-      '<span><b style="font-weight:700">Close</b> Tongue near the roof, as in <i>see</i>.</span>' +
-      '<span><b style="font-weight:700">Open</b> Jaw and tongue lower, as in <i>father</i>.</span>' +
-      '<span><b style="font-weight:700">Front</b> Tongue forward, as in <i>bed</i>.</span>' +
-      '<span><b style="font-weight:700">Back</b> Tongue farther back, as in <i>thought</i> in many accents.</span>' +
-      '</div></div>' +
-      '<div class="ipa-vowel-chart" role="group" aria-label="English vowel chart">' +
+      '</div>';
+    const vowelChart =
+      '<div class="lab-sheet">' +
+      intro('Vowels', 'Choose a vowel to hear how tongue position and jaw opening change its sound.') +
+      '<div class="lab-inset"><div class="ipa-vowel-chart" role="group" aria-label="English vowel chart">' +
       '<span class="ipa-axis ipa-axis-front">Front</span><span class="ipa-axis ipa-axis-back">Back</span>' +
       '<span class="ipa-axis ipa-axis-close">Close</span><span class="ipa-axis ipa-axis-open">Open</span>' +
       vowelButtons +
+      '</div></div>' +
+      '<h5 class="lab-subheading">What the axes mean</h5>' +
+      '<div class="lab-inset">' +
+      definitions([
+        ['Close', 'Tongue near the roof of the mouth, as in <i>see</i>.'],
+        ['Open', 'Jaw and tongue lower, as in <i>father</i>.'],
+        ['Front', 'Tongue forward, as in <i>bed</i>.'],
+        ['Back', 'Tongue farther back, as in <i>thought</i> in many accents.'],
+      ]) +
       '</div>' +
       '</div>';
+    stage.innerHTML = part === 'vowels' ? vowelChart : consonantChart;
     bindPhonemeButtons(stage);
   }
 
@@ -367,24 +403,24 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       '<div class="dialect-row" role="row"><b role="rowheader">water</b><span role="cell">[ˈwɔɾɚ]</span><span role="cell">/ˈwɔːtə/</span><small role="cell">A tap and an R-colored ending.</small></div>' +
       '<div class="dialect-row" role="row"><b role="rowheader">cot / caught</b><span role="cell">Often both /kɑt/</span><span role="cell">/kɒt/ vs. /kɔːt/</span><small role="cell">Some dialects merge the vowels.</small></div>' +
       '</div>' +
-      '<div class="spectrogram-callout">Slashes show sound categories such as /t/. Brackets show a specific pronunciation such as the tap [ɾ].</div>';
+      '<p class="lab-note">Slashes mark a sound category, like /t/. Brackets mark one exact pronunciation, like the tap [ɾ].</p>';
   }
+
+  const playIcon =
+    '<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg>';
+  const pauseIcon =
+    '<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><rect fill="currentColor" x="3.5" y="2.5" width="3" height="11" rx="1"/><rect fill="currentColor" x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>';
 
   function renderPressureLesson() {
     stage.innerHTML =
       '<div class="pressure-lab">' +
       '<canvas data-pressure-canvas aria-label="Animated air-pressure wave traveling from a speaker to a microphone"></canvas>' +
       '<div class="pressure-controls">' +
-      '<button type="button" data-pressure-toggle>Start animation</button>' +
+      '<button type="button" data-pressure-toggle>' + playIcon + 'Play</button>' +
       '<span><i class="pressure-key is-compression"></i> Compression: higher pressure</span>' +
       '<span><i class="pressure-key is-rarefaction"></i> Rarefaction: lower pressure</span>' +
       '<span><i class="pressure-key is-baseline"></i> Near-average pressure</span>' +
       '</div>' +
-      '</div>' +
-      '<div class="pressure-takeaway-grid">' +
-      '<article><b>Air</b><p>Each dot moves a short distance. The stripe moves across the whole diagram.</p></article>' +
-      '<article><b>Microphone</b><p>The pressure changes at the microphone become the recorded signal.</p></article>' +
-      '<article><b>Ear</b><p>Pressure changes make your eardrum vibrate.</p></article>' +
       '</div>';
 
     const canvas = stage.querySelector('[data-pressure-canvas]');
@@ -488,7 +524,7 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
 
     listen(toggle, 'click', function () {
       running = !running;
-      toggle.textContent = running ? 'Pause animation' : 'Resume animation';
+      toggle.innerHTML = running ? pauseIcon + 'Pause' : playIcon + 'Play';
       if (running) {
         startTime = performance.now();
         cancelAnimationFrame(frame);
@@ -515,11 +551,10 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       '<div class="wave-controls">' +
       '<label>Amplitude <input type="range" min="0.15" max="1" step="0.05" value="0.65" data-wave-amplitude><output data-wave-amplitude-output>65%</output></label>' +
       '<label>Frequency <input type="range" min="1" max="8" step="0.25" value="3" data-wave-frequency><output data-wave-frequency-output>300 Hz</output></label>' +
-      '<button type="button" data-wave-play>Hear it</button>' +
+      '<button type="button" data-wave-play>' + playIcon + 'Hear it</button>' +
       '</div>' +
       '<div class="wave-canvas-wrap"><span class="wave-y-label">pressure / amplitude</span><canvas data-wave-canvas aria-label="Sine-wave pressure over a ten-millisecond interval"></canvas><span class="wave-x-label">time</span></div>' +
-      '</div>' +
-      '<div class="spectrogram-equation"><p><b>Slow repetition</b> → lower frequency → lower pitch</p><p><b>Fast repetition</b> → higher frequency → higher pitch</p></div>';
+      '</div>';
 
     const canvas = stage.querySelector('[data-wave-canvas]');
     const amplitude = stage.querySelector('[data-wave-amplitude]');
@@ -804,13 +839,13 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
   function renderMelLesson() {
     stage.innerHTML =
       '<div class="mel-comparison">' +
-      '<figure><figcaption><b>Narrowband</b><span>The same recording, analyzed with a long window</span></figcaption>' +
+      '<figure><figcaption><b>Narrowband</b><span>Long analysis window</span></figcaption>' +
       '<div class="real-spectrogram-shell"><span class="real-spectrogram-y"><i>8 kHz</i><b>frequency</b><i>0 Hz</i></span><img loading="lazy" src="/blog/spectrograms/comparison/pronunciation-narrowband.webp" alt="Narrowband spectrogram of the phrase Can we check the pronunciation"><span class="real-spectrogram-x">time →</span></div>' +
       '</figure>' +
-      '<figure><figcaption><b>Wideband</b><span>The same recording, analyzed with a short window</span></figcaption>' +
+      '<figure><figcaption><b>Wideband</b><span>Short analysis window</span></figcaption>' +
       '<div class="real-spectrogram-shell"><span class="real-spectrogram-y"><i>8 kHz</i><b>frequency</b><i>0 Hz</i></span><img loading="lazy" src="/blog/spectrograms/comparison/pronunciation-wideband.webp" alt="Wideband spectrogram of the phrase Can we check the pronunciation"><span class="real-spectrogram-x">time →</span></div>' +
       '</figure>' +
-      '<figure class="log-mel-example"><figcaption><b>Log-mel</b><span>The same recording, with mel bands and a decibel scale</span></figcaption><div class="real-spectrogram-shell"><span class="real-spectrogram-y"><i>High</i><b>frequency</b><i>Low</i></span><img loading="lazy" src="/blog/spectrograms/spectrograms/pronunciation-04.webp" alt="Log-mel spectrogram of Can we check the pronunciation"><span class="real-spectrogram-x">time →</span></div><audio controls preload="none" src="/blog/spectrograms/spectrograms/pronunciation-04.mp3" aria-label="Listen to the phrase used in all three plots"></audio></figure>' +
+      '<figure class="log-mel-example"><figcaption><b>Log-mel</b><span>Mel bands on a decibel scale</span></figcaption><div class="real-spectrogram-shell"><span class="real-spectrogram-y"><i>High</i><b>frequency</b><i>Low</i></span><img loading="lazy" src="/blog/spectrograms/spectrograms/pronunciation-04.webp" alt="Log-mel spectrogram of Can we check the pronunciation"><span class="real-spectrogram-x">time →</span></div><audio controls preload="none" src="/blog/spectrograms/spectrograms/pronunciation-04.mp3" aria-label="Listen to the phrase used in all three plots"></audio></figure>' +
       '</div>';
   }
 
@@ -843,7 +878,7 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       .join('');
     stage.innerHTML =
       '<div class="formant-lab">' +
-      '<figure class="formant-observation"><figcaption class="formant-view-bar"><div role="group" aria-label="Formant view"><button type="button" data-formant-view="spectrum" aria-pressed="true">Spectrum</button><button type="button" data-formant-view="spectrogram" aria-pressed="false">Spectrogram</button></div><span data-formant-view-caption>Illustrative peaks</span></figcaption>' +
+      '<figure class="formant-observation"><figcaption class="formant-view-bar"><div role="group" aria-label="Formant view"><button type="button" data-formant-view="spectrum" aria-pressed="true">Spectrum</button><button type="button" data-formant-view="spectrogram" aria-pressed="false">Spectrogram</button></div></figcaption>' +
       '<canvas data-formant-spectrum aria-label="Illustrative vowel spectrum with labeled F1 and F2 peaks"></canvas>' +
       '<div class="formant-spectrogram" data-formant-spectrogram hidden><span class="real-spectrogram-y"><i>8 kHz</i><b>frequency</b><i>0 Hz</i></span><div class="formant-image-wrap"><img loading="lazy" data-formant-spectrogram-image src="' +
       soundImage(vowels[0].symbol) +
@@ -856,9 +891,8 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       '</div>' +
       '</div>' +
       '<div class="formant-reading">' +
-      '<div><span>Selected vowel</span><strong data-formant-symbol>/i/</strong><small data-formant-example>as in fleece</small></div>' +
-      '<div><span>F1</span><strong data-formant-f1>280 Hz</strong><small>Higher F1 usually means a more open vowel.</small></div>' +
-      '<div><span>F2</span><strong data-formant-f2>2230 Hz</strong><small>Higher F2 usually means a more front vowel.</small></div>' +
+      '<p class="formant-values"><strong data-formant-symbol>/i/</strong> <span data-formant-example>as in fleece</span><span class="is-f1">F1 <b data-formant-f1>280 Hz</b></span><span class="is-f2">F2 <b data-formant-f2>2230 Hz</b></span></p>' +
+      '<p class="lab-note">A higher F1 usually means a more open vowel. A higher F2 usually means a more front vowel.</p>' +
       '</div>';
 
     const canvas = stage.querySelector('[data-formant-spectrum]');
@@ -868,7 +902,6 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
     const f2Output = stage.querySelector('[data-formant-f2]');
     const spectrogram = stage.querySelector('[data-formant-spectrogram]');
     const spectrogramImage = stage.querySelector('[data-formant-spectrogram-image]');
-    const spectrumCaption = stage.querySelector('[data-formant-view-caption]');
     const f1Band = stage.querySelector('[data-formant-band="f1"]');
     const f2Band = stage.querySelector('[data-formant-band="f2"]');
     const f1Color = color('f1');
@@ -933,7 +966,6 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
         const showSpectrum = button.dataset.formantView === 'spectrum';
         canvas.hidden = !showSpectrum;
         spectrogram.hidden = showSpectrum;
-        spectrumCaption.textContent = showSpectrum ? 'Illustrative peaks' : 'Bands across time';
         stage.querySelectorAll('[data-formant-view]').forEach(function (item) {
           item.setAttribute(
             'aria-pressed',
@@ -1211,12 +1243,12 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
       '<img loading="lazy" data-pattern-image alt="">' +
       '<span class="real-spectrogram-x">time &#8594;</span>' +
       '</div>' +
-      '<div class="pattern-copy"><span data-pattern-kicker>Real audio example</span><h4 data-pattern-title></h4>' +
+      '<div class="pattern-copy"><h4 data-pattern-title></h4>' +
       '<p data-pattern-text></p><ul data-pattern-details></ul>' +
       '<div class="pattern-example-buttons" data-pattern-examples aria-label="Choose and play a sound example"></div></div>' +
       '</div>' +
       '<div class="pattern-check">' +
-      '<div class="pattern-check-heading"><span>Quick check</span><h4>Which fricative is shown?</h4></div>' +
+      '<div class="pattern-check-heading"><h4>Which fricative is this?</h4></div>' +
       '<div class="pattern-check-body"><div class="real-spectrogram-shell pattern-quiz-spectrogram">' +
       '<div class="real-spectrogram-y"><span>high</span><b>frequency</b><span>low</span></div><img loading="lazy" src="' +
       soundImage('ʃ') +
@@ -1316,12 +1348,9 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
     const exercise = exercises[endlessIndex % exercises.length];
     const candidates = exercise.candidates || [];
     stage.innerHTML =
-      '<div class="spectrogram-lesson-heading">' +
-      '<div><h3>Find “' +
+      '<h3 class="endless-title">Where is “' +
       escapeHtml(exercise.answer) +
-      '” in the spectrogram</h3>' +
-      '<p>Choose the marked region where you think the word was said.</p></div>' +
-      '</div>' +
+      '”?</h3>' +
       '<div class="endless-score"><span><b data-endless-correct>' +
       endlessCorrect +
       '</b> correct</span><span><b data-endless-attempts>' +
@@ -1413,7 +1442,8 @@ export function mountSpectrogramLesson(root, lesson, exercises) {
   }
 
   const renderers = {
-    ipa: renderIpaLesson,
+    'ipa-consonants': () => renderIpaLesson('consonants'),
+    'ipa-vowels': () => renderIpaLesson('vowels'),
     dialect: renderDialectLesson,
     pressure: renderPressureLesson,
     waveform: renderWaveLesson,

@@ -37,7 +37,7 @@ export default function LessonLab({ id, last }: { id: string; last: boolean }) {
   return (
     <Card
       ref={root}
-      className={`spectrogram-lab mt-6 rounded-3xl border-neutral-200 bg-white p-2 max-sm:-mx-2 max-sm:p-1.5 ${inter.className}`}
+      className={`spectrogram-lab rounded-none border-0 bg-transparent p-0 shadow-none max-sm:-mx-2 ${inter.className}`}
     >
       <div className="spectrogram-panel">
         <div data-spectrogram-stage className="spectrogram-stage min-h-24">
