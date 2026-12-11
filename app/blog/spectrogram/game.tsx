@@ -286,8 +286,10 @@ export default function SpectrogramGame() {
       aria-labelledby="spectrogram-game-heading"
       className="relative z-10 mt-16 flex scroll-mt-24 flex-col gap-2 rounded-3xl border border-neutral-200 bg-white p-2 font-sans"
     >
-      <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.7fr)] lg:grid-rows-[auto_1fr_auto]">
-        <div className={`${card} flex items-center justify-between gap-3 p-4 lg:col-start-2`}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.7fr)] lg:grid-rows-[auto_1fr_auto]">
+        <div
+          className={`${card} flex flex-wrap items-center justify-between gap-x-3 gap-y-2 p-4 lg:col-start-2`}
+        >
           <h2
             ref={heading}
             tabIndex={-1}
@@ -402,7 +404,7 @@ export default function SpectrogramGame() {
                       >
                         {letters[col]}
                         {symbols && mark && (
-                          <MarkSymbol mark={mark} className="size-2.5 sm:size-3.5" />
+                          <MarkSymbol mark={mark} className="size-2 sm:size-3.5" />
                         )}
                       </span>
                     );
@@ -491,12 +493,13 @@ export default function SpectrogramGame() {
                   </>
                 )}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap">
                 {round.clues < 2 && (
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
+                    className="max-sm:w-full max-sm:px-2"
                     disabled={!ready}
                     onClick={() => updateRound({ ...round, clues: round.clues + 1 })}
                   >
@@ -508,6 +511,7 @@ export default function SpectrogramGame() {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="max-sm:w-full max-sm:px-2"
                   disabled={!ready}
                   onClick={() => {
                     updateRound({ ...round, revealed: true });
@@ -524,8 +528,8 @@ export default function SpectrogramGame() {
                   variant="outline"
                   className={
                     symbols
-                      ? 'border-black bg-black text-white hover:bg-neutral-800 hover:text-white'
-                      : undefined
+                      ? 'border-black bg-black text-white hover:bg-neutral-800 hover:text-white max-sm:w-full max-sm:px-2'
+                      : 'max-sm:w-full max-sm:px-2'
                   }
                   size="sm"
                   onClick={() => {
@@ -543,7 +547,7 @@ export default function SpectrogramGame() {
                 </Button>
                 <a
                   href="#spectrogram-lessons"
-                  className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-sky-600 hover:underline"
+                  className="inline-flex items-center gap-1 justify-self-end text-sm font-medium text-sky-600 hover:underline max-sm:col-span-2 sm:ml-auto"
                 >
                   Learn to read it <ArrowDown aria-hidden="true" className="size-3.5" />
                 </a>
@@ -590,7 +594,7 @@ function MarkSymbol({ mark, className }: { mark: LetterMark; className: string }
     <Icon
       aria-hidden="true"
       strokeWidth={3}
-      className={`pointer-events-none absolute top-0.5 right-0.5 ${className}`}
+      className={`pointer-events-none absolute top-[3px] right-[3px] ${className}`}
     />
   );
 }
