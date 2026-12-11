@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   imagePosition: 'center',
   socialImage: '/blog/spectrograms/og.jpg',
   summary:
-    'Our interactive guide teaches you to read log-mel spectrograms, from how a recording becomes a plot to where vowels, consonants, and English spellings show up in it, with a word puzzle to practice on.',
+    'Our interactive guide teaches you to read log-mel spectrograms, from how a recording becomes a plot to where vowels, consonants, and English spellings show up in it, with a word puzzle to practice on. Each recording plays back so you can check your reading against the real sound.',
   category: 'Tutorial',
   tags: [],
 };
