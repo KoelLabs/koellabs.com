@@ -296,38 +296,14 @@ export default function SpectrogramGame() {
           >
             Spectrogram Puzzle
           </h2>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-pressed={symbols}
-              title={symbols ? 'Hide letter symbols' : 'Show letter symbols'}
-              onClick={() => {
-                const next = !symbols;
-                setSymbols(next);
-                try {
-                  localStorage.setItem(symbolsKey, next ? 'on' : 'off');
-                } catch {
-                  // The setting lasts for this visit only.
-                }
-              }}
-              className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-xl border px-2 text-sm leading-4 font-medium tracking-tight text-nowrap transition-colors ${
-                symbols
-                  ? 'border-black bg-black text-white hover:bg-neutral-800'
-                  : 'border-neutral-200 text-black hover:bg-neutral-100'
-              }`}
-            >
-              <Shapes aria-hidden="true" className="size-3.5" />
-              <span className="max-sm:sr-only">Symbols</span>
-            </button>
-            <span className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-2 py-1.5 text-sm leading-4 font-medium tracking-tight text-nowrap text-black">
-              <span
-                aria-hidden="true"
-                className="size-2 rounded-full"
-                style={{ backgroundColor: won ? '#154063' : solved ? 'black' : '#3779B5' }}
-              />
-              {ready ? status : `${limit} guesses left`}
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-2 py-1.5 text-sm leading-4 font-medium tracking-tight text-nowrap text-black">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full"
+              style={{ backgroundColor: won ? '#154063' : solved ? 'black' : '#3779B5' }}
+            />
+            {ready ? status : `${limit} guesses left`}
+          </span>
         </div>
 
         <figure
@@ -506,7 +482,7 @@ export default function SpectrogramGame() {
                     sound turn green, the spectrogram marks where that sound is.{' '}
                     {symbols
                       ? 'With symbols on, ✓ is the right spot, ↔ is somewhere else, and × is not in the word.'
-                      : 'Turn on Symbols to mark each letter with a shape as well as a color.'}
+                      : 'Show symbols marks each letter with a shape as well as a color.'}
                   </>
                 ) : (
                   <>
@@ -542,6 +518,28 @@ export default function SpectrogramGame() {
                   }}
                 >
                   Reveal answer
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={
+                    symbols
+                      ? 'border-black bg-black text-white hover:bg-neutral-800 hover:text-white'
+                      : undefined
+                  }
+                  size="sm"
+                  onClick={() => {
+                    const next = !symbols;
+                    setSymbols(next);
+                    try {
+                      localStorage.setItem(symbolsKey, next ? 'on' : 'off');
+                    } catch {
+                      // The setting lasts for this visit only.
+                    }
+                  }}
+                >
+                  <Shapes aria-hidden="true" className="mr-1.5 size-3.5" />
+                  {symbols ? 'Hide symbols' : 'Show symbols'}
                 </Button>
                 <a
                   href="#spectrogram-lessons"
