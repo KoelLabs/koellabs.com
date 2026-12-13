@@ -1169,6 +1169,62 @@
       }
     ]
   },
+  "/blog/tts-pronunciation-control/cover.webp": {
+    "sourceHash": "2a74a0cf8e1683d049ff",
+    "width": 1600,
+    "height": 900,
+    "encoding": "lossless",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/2e202d3f76dade61653f.webp",
+        "bytes": 13300
+      },
+      {
+        "width": 640,
+        "src": "/optimized/c573d1453f4523f0ad6b.webp",
+        "bytes": 42534
+      },
+      {
+        "width": 960,
+        "src": "/optimized/37a3e661ef4f78ed3e5d.webp",
+        "bytes": 73540
+      },
+      {
+        "width": 1600,
+        "src": "/optimized/a40e9f9f8cceee5b0147.webp",
+        "bytes": 41256
+      }
+    ]
+  },
+  "/blog/tts-pronunciation-control/og.jpg": {
+    "sourceHash": "7bb8b7ad0d718648e258",
+    "width": 1200,
+    "height": 630,
+    "encoding": "photo-q95",
+    "variants": [
+      {
+        "width": 320,
+        "src": "/optimized/e24d95c1200e18cd37c3.webp",
+        "bytes": 7606
+      },
+      {
+        "width": 640,
+        "src": "/optimized/31feb8b9ac83d801df92.webp",
+        "bytes": 24118
+      },
+      {
+        "width": 960,
+        "src": "/optimized/8239cbd4121372e9ead0.webp",
+        "bytes": 40066
+      },
+      {
+        "width": 1200,
+        "src": "/optimized/c58169527d05f58cf2d8.webp",
+        "bytes": 52486
+      }
+    ]
+  },
   "/images/UofW.png": {
     "sourceHash": "60f28dee1bd86f0764c2",
     "width": 1920,
