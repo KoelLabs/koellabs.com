@@ -1,3 +1,4 @@
+import Link from 'next/link';
 // This is the individual blog post page content. It is rendered insides [slug]/page.tsx.
 // The metadata object is used to display the blog post on the main blog page (app/blog/page.tsx).
 // It will also be used to set meta tags for SEO once I get around to adding that.
@@ -290,16 +291,13 @@ hidden_states = model.wav2vec2._mask_hidden_states(hidden_states, attention_mask
               After walking through each convolutional layer, you can probably understand how much
               computation and time this can consume. To be able to get these audio models to run in
               real time requires some careful optimization which is critical for many of our
-              products.{' '}
-              <a href="/streaming-optimizations" className="text-sky-600 hover:underline">
-                Learn more about streaming optimizations here!
-              </a>
+              products.
             </p>
             <p className="mb-4">
               Part 2:{' '}
-              <a href="/transformer-deep-dive" className="text-sky-600 hover:underline">
+              <Link href="/blog/transformer-deep-dive" className="text-sky-600 hover:underline">
                 The Transformer!
-              </a>
+              </Link>
             </p>
           </div>
         </div>
