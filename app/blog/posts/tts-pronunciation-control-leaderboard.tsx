@@ -2,6 +2,8 @@ import type { Metadata } from '../posts';
 import Link from 'next/link';
 import { sourceSerif } from '@/app/fonts';
 import { Button } from '@/components/ui/base/button';
+import { AudioClip } from '../blog-components/audio-player';
+import BlogPanel, { BlogPanelCard } from '../blog-components/panel';
 import BlogBody from '../blog-components/body';
 import BlogDecorations from '../blog-components/decorations';
 import BlogHeading from '../blog-components/heading';
@@ -12,8 +14,7 @@ const leaderboard = 'https://huggingface.co/spaces/KoelLabs/TTS-pronunciation-co
 const source = `${leaderboard}/tree/main/benchmark`;
 const methods = `${leaderboard}/blob/main/README.md#how-we-test-pronunciation-control`;
 const phonbench = 'https://huggingface.co/datasets/rimelabs/PhonBench';
-const linkClass =
-  'text-sky-700 underline decoration-sky-600/30 underline-offset-2 hover:decoration-sky-700';
+const linkClass = 'text-sky-600 hover:underline';
 
 export const metadata: Metadata = {
   title: 'Can an AI Voice Say It the Way You Ask?',
@@ -78,91 +79,91 @@ function ListeningExample({
   rows: { system: string; clips: { request: string; file: string }[] }[];
 }) {
   return (
-    <figure className="my-6 rounded-2xl border border-sky-200 bg-sky-50/60 p-4 font-sans sm:p-6">
-      <figcaption className="mb-4">
-        <h3 className="text-base font-semibold text-neutral-950 sm:text-lg">{title}</h3>
-        <p className="mt-1 text-sm font-medium text-neutral-900">&ldquo;{prompt}&rdquo;</p>
-        <p className="mt-1 text-sm/6 text-neutral-600">{description}</p>
-      </figcaption>
-      <div className="space-y-4">
-        {rows.map(({ system, clips }) => (
-          <div key={system}>
-            <h4 className="mb-2 text-sm font-semibold text-neutral-950">{system}</h4>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {clips.map(({ request, file }) => (
-                <div key={file} className="min-w-0 rounded-xl border border-sky-100 bg-white p-2.5">
-                  <p className="mb-1.5 text-sm text-neutral-700">{request}</p>
-                  <audio
-                    aria-label={`${system}, ${request}`}
-                    className="block h-10 w-full"
-                    controls
-                    preload="none"
-                    src={`/blog/tts-pronunciation-control/audio/${file}.mp3`}
-                  />
-                </div>
-              ))}
-            </div>
+    <BlogPanel
+      title={title}
+      description={
+        <>
+          <p className="mb-3 font-medium text-black">&ldquo;{prompt}&rdquo;</p>
+          {/* One sentence per line. */}
+          {description.split(/(?<=\.)\s+/).map(sentence => (
+            <p key={sentence}>{sentence}</p>
+          ))}
+        </>
+      }
+    >
+      {rows.map(({ system, clips }) => (
+        <BlogPanelCard key={system} title={system}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {clips.map(({ request, file }) => (
+              <AudioClip
+                key={file}
+                caption={request}
+                label={`${system}, ${request}`}
+                src={`/blog/tts-pronunciation-control/audio/${file}.mp3`}
+              />
+            ))}
           </div>
-        ))}
-      </div>
-    </figure>
+        </BlogPanelCard>
+      ))}
+    </BlogPanel>
   );
 }
 
+const outcomeKey = [
+  { key: 'switched', label: 'switched', color: 'bg-[#3779B5]' },
+  { key: 'retained', label: 'kept default', color: 'bg-[#154063]' },
+  { key: 'tied', label: 'tied', color: 'bg-neutral-300' },
+] as const;
+
 function StressFigure() {
   return (
-    <figure className="my-6 rounded-2xl border border-sky-200 bg-sky-50/60 p-4 font-sans sm:p-6">
-      <figcaption className="mb-4">
-        <h3 className="text-base font-semibold text-neutral-950 sm:text-lg">
-          What happened when we asked for the opposite stress?
-        </h3>
-        <p className="mt-1 text-sm/6 text-neutral-600">
+    <BlogPanel
+      title="What happened when we asked for the opposite stress?"
+      description={
+        <p>
           Each bar represents the cases where the model&apos;s plain-text reading favored one stress
           pattern. We then scored its response to the opposite instruction.
         </p>
-      </figcaption>
-      <ul className="space-y-5">
-        {stressOutcomes.map(({ system, switched, retained, tied }) => {
-          const trials = switched + retained + tied;
-          return (
-            <li key={system}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                <span className="font-medium text-neutral-950">{system}</span>
-                <span className="text-neutral-600 tabular-nums">{trials} trials</span>
-              </div>
-              <div aria-hidden="true" className="mb-1.5 mt-2 flex h-3 overflow-hidden rounded-full">
-                <span className="bg-sky-700" style={{ width: `${(switched / trials) * 100}%` }} />
-                <span className="bg-slate-400" style={{ width: `${(retained / trials) * 100}%` }} />
-                <span className="bg-amber-300" style={{ width: `${(tied / trials) * 100}%` }} />
-              </div>
-              <div className="flex flex-wrap gap-x-4 text-sm/6 text-neutral-700 tabular-nums">
-                <span>
-                  <span
-                    aria-hidden="true"
-                    className="mr-1.5 inline-block size-2 rounded-full bg-sky-700"
-                  />
-                  <strong>{switched}</strong> switched
-                </span>
-                <span>
-                  <span
-                    aria-hidden="true"
-                    className="mr-1.5 inline-block size-2 rounded-full bg-slate-400"
-                  />
-                  <strong>{retained}</strong> kept default
-                </span>
-                <span>
-                  <span
-                    aria-hidden="true"
-                    className="mr-1.5 inline-block size-2 rounded-full bg-amber-300"
-                  />
-                  <strong>{tied}</strong> tied
-                </span>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </figure>
+      }
+    >
+      <BlogPanelCard>
+        <ul className="space-y-5">
+          {stressOutcomes.map(outcome => {
+            const trials = outcome.switched + outcome.retained + outcome.tied;
+            return (
+              <li key={outcome.system}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                  <span className="font-medium tracking-[-0.015em] text-black">
+                    {outcome.system}
+                  </span>
+                  <span className="text-neutral-500 tabular-nums">{trials} trials</span>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-2 mb-1.5 flex h-2.5 gap-0.5 overflow-hidden rounded-full"
+                >
+                  {outcomeKey.map(({ key, color }) => (
+                    <span
+                      key={key}
+                      className={`${color} first:rounded-l-full last:rounded-r-full`}
+                      style={{ width: `${(outcome[key] / trials) * 100}%` }}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-x-4 text-sm/6 text-neutral-600 tabular-nums">
+                  {outcomeKey.map(({ key, label, color }) => (
+                    <span key={key} className="inline-flex items-center">
+                      <span aria-hidden="true" className={`mr-1.5 size-2 rounded-full ${color}`} />
+                      <span className="mr-1 font-medium text-black">{outcome[key]}</span> {label}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </BlogPanelCard>
+    </BlogPanel>
   );
 }
 
