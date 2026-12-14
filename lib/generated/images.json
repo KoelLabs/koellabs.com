@@ -1170,58 +1170,58 @@
     ]
   },
   "/blog/tts-pronunciation-control/cover.webp": {
-    "sourceHash": "2a74a0cf8e1683d049ff",
+    "sourceHash": "7cb190c214bedc587a67",
     "width": 1600,
     "height": 900,
     "encoding": "lossless",
     "variants": [
       {
         "width": 320,
-        "src": "/optimized/2e202d3f76dade61653f.webp",
-        "bytes": 13300
+        "src": "/optimized/5ad9ca50a0bbef22dff2.webp",
+        "bytes": 10344
       },
       {
         "width": 640,
-        "src": "/optimized/c573d1453f4523f0ad6b.webp",
-        "bytes": 42534
+        "src": "/optimized/216439220b3c5f46b0d7.webp",
+        "bytes": 33750
       },
       {
         "width": 960,
-        "src": "/optimized/37a3e661ef4f78ed3e5d.webp",
-        "bytes": 73540
+        "src": "/optimized/6276f490ab2a0ed83669.webp",
+        "bytes": 61968
       },
       {
         "width": 1600,
-        "src": "/optimized/a40e9f9f8cceee5b0147.webp",
-        "bytes": 41256
+        "src": "/optimized/d4f34c369a127cc1a8dc.webp",
+        "bytes": 36978
       }
     ]
   },
   "/blog/tts-pronunciation-control/og.jpg": {
-    "sourceHash": "7bb8b7ad0d718648e258",
+    "sourceHash": "bfcd9d8062818156da6b",
     "width": 1200,
     "height": 630,
     "encoding": "photo-q95",
     "variants": [
       {
         "width": 320,
-        "src": "/optimized/e24d95c1200e18cd37c3.webp",
-        "bytes": 7606
+        "src": "/optimized/730d79b2d67cf591f097.webp",
+        "bytes": 6356
       },
       {
         "width": 640,
-        "src": "/optimized/31feb8b9ac83d801df92.webp",
-        "bytes": 24118
+        "src": "/optimized/f0f42248b8dff03e2104.webp",
+        "bytes": 16364
       },
       {
         "width": 960,
-        "src": "/optimized/8239cbd4121372e9ead0.webp",
-        "bytes": 40066
+        "src": "/optimized/4aef3eecbecbb7e1c019.webp",
+        "bytes": 27974
       },
       {
         "width": 1200,
-        "src": "/optimized/c58169527d05f58cf2d8.webp",
-        "bytes": 52486
+        "src": "/optimized/a4d5187ccf0eecb4b104.webp",
+        "bytes": 37996
       }
     ]
   },
