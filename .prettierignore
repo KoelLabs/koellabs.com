@@ -26,3 +26,6 @@ data
 
 # Legacy inference server checkout (not used by the website)
 /server/
+
+# Keep the original mame-tts source modules byte-for-byte intact.
+/public/demos/koel-post/vendor/

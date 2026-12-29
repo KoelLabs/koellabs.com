@@ -1,0 +1,9 @@
+/* Cut perforations into the displayed edges without changing the pixels we decode. */
+.perforated {
+  mask:
+    radial-gradient(50% 2% at 50% 0%, transparent 42%, black 50%) 0 0 / 4% 100%,
+    radial-gradient(50% 2% at 50% 100%, transparent 42%, black 50%) 0 0 / 4% 100%,
+    radial-gradient(2% 50% at 0% 50%, transparent 42%, black 50%) 0 0 / 100% 4%,
+    radial-gradient(2% 50% at 100% 50%, transparent 42%, black 50%) 0 0 / 100% 4%;
+  mask-composite: intersect;
+}

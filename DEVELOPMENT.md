@@ -36,6 +36,18 @@ This starts only the website at [localhost:3000](http://localhost:3000). Stop it
 - `npm run format` formats repository source.
 - `npm run scan` runs the configured secret, dependency, and GitHub Actions security checks.
 
+## Unlisted demos
+
+Add a page at `app/demo/<slug>/page.tsx` and static assets in `public/demos/<slug>/`.
+The shared layout provides the site shell and `noindex, nofollow`. Each page supplies its
+own canonical URL and social preview. See `app/demo/koel-post/page.tsx` for an example.
+Leave the demo out of navigation, blog listings and both sitemaps. Anyone with a link can
+open the page, so only include assets and data cleared for public use.
+
+The Koel Post stamp stores model data in the low bits of the original PNG. Keep it out of
+image optimization. Its worker runs locally in a secure browser context (HTTPS or localhost).
+After `npm run build`, run `node --test tests/demos.test.mjs` to check the routes and audio.
+
 ## Public integrations
 
 The Interspeech blog embeds `/demos/pronunciation/index.html`, a lazy-loaded standalone copy of the
