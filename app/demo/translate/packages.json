@@ -1,0 +1,202 @@
+{
+  "de-en": {
+    "model": "pairs/de-en.bin",
+    "modelBytes": 26997669,
+    "modelSha256": "f6e259feb392c809b89882668dd5821af8773c86cec3e5f4e8e18e8d7dafe30c",
+    "worker": "pairs/de-en.kow",
+    "workerBytes": 1224433,
+    "workerSha256": "cbe1bb2e195c055e5026d0205637cb82969414cc1ef64d29389abb2f1e218a3b"
+  },
+  "de-es": {
+    "model": "pairs/de-es.bin",
+    "modelBytes": 44087441,
+    "modelSha256": "c4b2c38c8e09aba71008dd861141f775e9d918d1b0e305405414ba3044d9d3ea",
+    "worker": "pairs/de-es.kow",
+    "workerBytes": 719516,
+    "workerSha256": "b373a0a75f5cc1a6eb6d9e0591dee0ecdbfe235a62d24a6b4929ca82518489ef"
+  },
+  "de-fr": {
+    "model": "pairs/de-fr.bin",
+    "modelBytes": 44121674,
+    "modelSha256": "dd7e7fab17613d57e7cc48cafa74256fb8c41e126094a427817c50d5dddceefb",
+    "worker": "pairs/de-fr.kow",
+    "workerBytes": 681069,
+    "workerSha256": "24f4a1bd5640bcbf1e5d813f43bbc96e47763d4c53ca484189ff145cae29fe11"
+  },
+  "de-hi": {
+    "model": "pairs/de-hi.bin",
+    "modelBytes": 40681697,
+    "modelSha256": "774d2998288dfa982dd28f5398cc907cc2c5f41290ef2cdf288766d8d3bac12b",
+    "worker": "pairs/de-hi.kow",
+    "workerBytes": 3335962,
+    "workerSha256": "06e5c750c75ad0b74c41f7e9b4eca2b50dfb2755ef68a865ccf3d6261c480637"
+  },
+  "en-es": {
+    "model": "pairs/en-es.bin",
+    "modelBytes": 17531338,
+    "modelSha256": "706dc2d3a5f3b532c21eead4c94fc2f81f57b8ee0888d6d8ff738cd9adb16087",
+    "worker": "pairs/en-es.kow",
+    "workerBytes": 807323,
+    "workerSha256": "30483036985848e14941ff5039279473b8d3b00492fe6abb8e4d146f7a643a11"
+  },
+  "en-fr": {
+    "model": "pairs/en-fr.bin",
+    "modelBytes": 17565131,
+    "modelSha256": "159f92a01b7434061522bf868dbab7d164e807f2c54a51af6d509ce2f5392635",
+    "worker": "pairs/en-fr.kow",
+    "workerBytes": 1149597,
+    "workerSha256": "2a37fa81a69d1d444ad517b03731a5c77da1c012ed8f2981dd9cf7610c33904f"
+  },
+  "en-hi": {
+    "model": "pairs/en-hi.bin",
+    "modelBytes": 16118646,
+    "modelSha256": "5a2c7dd68ed7906361f0cfbee3062a33d559c8fbbaa4b66593c4db65f7d7c050",
+    "worker": "pairs/en-hi.kow",
+    "workerBytes": 1563583,
+    "workerSha256": "128aaa644e5e17b4706e5b0369eaf2664c79c4585295ba965da97b039ba774d7"
+  },
+  "es-en": {
+    "model": "pairs/es-en.bin",
+    "modelBytes": 17226700,
+    "modelSha256": "f989fe01fed4579f0c35a31b87931ab238842b3ee17be302808333e24c3e4fda",
+    "worker": "pairs/es-en.kow",
+    "workerBytes": 685212,
+    "workerSha256": "e7cc0829518b514d7cbb84a8c0971979ea8ba59b791db5e84d1d1e5be117a744"
+  },
+  "es-fr": {
+    "model": "pairs/es-fr.bin",
+    "modelBytes": 34251024,
+    "modelSha256": "c2764554e69dc0d34c518d48a1b26081664866329058bfd7e6e5e7105a6abb43",
+    "worker": "pairs/es-fr.kow",
+    "workerBytes": 2166622,
+    "workerSha256": "833af6fe42aa09f13c267ff8eeeae6b364ae8bb14d19907f5be538f92ad9fd56"
+  },
+  "es-hi": {
+    "model": "pairs/es-hi.bin",
+    "modelBytes": 30811667,
+    "modelSha256": "7e8eb1e8d9e60084580b3508f5a10713accdd1337f86b1fa2d63f0a944b95872",
+    "worker": "pairs/es-hi.kow",
+    "workerBytes": 718933,
+    "workerSha256": "ed0ad76025f6da3cd1a9a18a6844a129d85dcee98eb5c0f3c9730e504a440ccd"
+  },
+  "fr-en": {
+    "model": "pairs/fr-en.bin",
+    "modelBytes": 27898538,
+    "modelSha256": "9fc6e823352b0242c2d0e3fe7eab660c178e9b5a93ba51882b06d44d3fa6fee6",
+    "worker": "pairs/fr-en.kow",
+    "workerBytes": 1959786,
+    "workerSha256": "608e055b5c9568e45e6ab3b7b4a9a96d9bb614495477307a49982a0fbc844e03"
+  },
+  "fr-es": {
+    "model": "pairs/fr-es.bin",
+    "modelBytes": 44993655,
+    "modelSha256": "faa00f859ac4e5da4f3a29981f9b6906d940fb1450cb288a14666623001b2759",
+    "worker": "pairs/fr-es.kow",
+    "workerBytes": 712229,
+    "workerSha256": "e8eea01403a0bbad5aa10534db1012b0dc43c8ee620bec0e3cb39f64c4bf1d57"
+  },
+  "fr-hi": {
+    "model": "pairs/fr-hi.bin",
+    "modelBytes": 41588134,
+    "modelSha256": "e50d7772f57a60bce9fd0a32c1ef794e5c2dca2ec73d09070684344b6211c741",
+    "worker": "pairs/fr-hi.kow",
+    "workerBytes": 756478,
+    "workerSha256": "63ac0d64fe4715a4a5448c327d99cad4ec07fa8a06f3ce1096dcf48ef2f94b86"
+  },
+  "it-en": {
+    "model": "pairs/it-en.bin",
+    "modelBytes": 17904653,
+    "modelSha256": "dd5e92c685df7cef9fda08dad28014ecb1cf16858f0ea0f22dfbdab236ec4c3c",
+    "worker": "pairs/it-en.kow",
+    "workerBytes": 1380347,
+    "workerSha256": "4b89c199239a594bf20b4760e0dc91529309620a79143cb7d07a079300f1e9ea"
+  },
+  "it-es": {
+    "model": "pairs/it-es.bin",
+    "modelBytes": 34894116,
+    "modelSha256": "cb30a5aac34ae4f6c1b132408674016b7ac7ed37657f14996997e1846292ae84",
+    "worker": "pairs/it-es.kow",
+    "workerBytes": 683321,
+    "workerSha256": "d524e02f03e43bb22547330022208375d87e8ee2e22e1c36d496b6b51978bbb6"
+  },
+  "it-fr": {
+    "model": "pairs/it-fr.bin",
+    "modelBytes": 34928112,
+    "modelSha256": "8c943fa3072b30c5fc7eaf19404a4d56723e66ef699f9c37c58f83607af4027c",
+    "worker": "pairs/it-fr.kow",
+    "workerBytes": 904367,
+    "workerSha256": "9c6b30a4f6dec3f67c7ba7cf1873388f4552e3ba3f474bdb8c2847350def0bcb"
+  },
+  "it-hi": {
+    "model": "pairs/it-hi.bin",
+    "modelBytes": 31488427,
+    "modelSha256": "32148053f30c6f0cc51af92be7e09d1d351b44e3e732ae3be950211d0fa0e380",
+    "worker": "pairs/it-hi.kow",
+    "workerBytes": 759436,
+    "workerSha256": "fd34bbd7ef6b8a7e707b13e73f670122c5e17aa02ee62c205c4beb849f2f2304"
+  },
+  "nl-en": {
+    "model": "pairs/nl-en.bin",
+    "modelBytes": 17918481,
+    "modelSha256": "1a70b42682968dca5aa54090550c101969cecb891f5b67314bf2a0f8b560864d",
+    "worker": "pairs/nl-en.kow",
+    "workerBytes": 685738,
+    "workerSha256": "93c5f32d367e38a38679924321bdfd7a38a396bd9a97e383e819febe8584b8a8"
+  },
+  "nl-es": {
+    "model": "pairs/nl-es.bin",
+    "modelBytes": 35008876,
+    "modelSha256": "da00df9ab7d88f7595f4dc113d9f1176df93ca66bd6385394177c7e30ebeaf9b",
+    "worker": "pairs/nl-es.kow",
+    "workerBytes": 719516,
+    "workerSha256": "98c4f80e703ebb5d18a8dfe1182ce6afa5c4836d41367826a890b2b022d545b6"
+  },
+  "nl-fr": {
+    "model": "pairs/nl-fr.bin",
+    "modelBytes": 35042876,
+    "modelSha256": "d91446a139e155bcfd656008ad704405918e7ce0ef4b8d9f36e4befea0e658d8",
+    "worker": "pairs/nl-fr.kow",
+    "workerBytes": 851907,
+    "workerSha256": "e6f07875361ded2576c9dd3b6e9a75f4a397b78571216e6e28cf0ffe1177795e"
+  },
+  "nl-hi": {
+    "model": "pairs/nl-hi.bin",
+    "modelBytes": 31603266,
+    "modelSha256": "26cb0a8714b6f4126098a31d5ddf56008ebc1024631a68331b563f2a5f48738f",
+    "worker": "pairs/nl-hi.kow",
+    "workerBytes": 730421,
+    "workerSha256": "8515b14f246b92432dda5af07f95c6b1f3462a3d1605700d8fcbdb5e849e675a"
+  },
+  "pl-en": {
+    "model": "pairs/pl-en.bin",
+    "modelBytes": 27623849,
+    "modelSha256": "e4afefb2f4a82db57eee7a733ca346c6f043b881c03008201573706378a7cd4a",
+    "worker": "pairs/pl-en.kow",
+    "workerBytes": 1530087,
+    "workerSha256": "df32ae339c6f9777f0712feec3112c9128cd476d738088bad471435481018514"
+  },
+  "pl-es": {
+    "model": "pairs/pl-es.bin",
+    "modelBytes": 34803360,
+    "modelSha256": "bb6da55799043e6e8420253e3c687ad657c022f218a0cb573b7447af704a525d",
+    "worker": "pairs/pl-es.kow",
+    "workerBytes": 712226,
+    "workerSha256": "7c0436de6c26a6c8d32fb65495820821e260175b060bd347c75513a254f87003"
+  },
+  "pl-fr": {
+    "model": "pairs/pl-fr.bin",
+    "modelBytes": 34837045,
+    "modelSha256": "ca11ad55f358992fe2e6caaf9d90f1b95f490fe2822ad3cffa78a89218aa50cb",
+    "worker": "pairs/pl-fr.kow",
+    "workerBytes": 856088,
+    "workerSha256": "702e25e37960015ef2f7ece94a21029f1a1dfd8d6b1496b3c39a467a45a71668"
+  },
+  "pl-hi": {
+    "model": "pairs/pl-hi.bin",
+    "modelBytes": 43306666,
+    "modelSha256": "6909d051ac868dfa2a9347310fb1543a32441aa49381c668368bf3b6cce5eee5",
+    "worker": "pairs/pl-hi.kow",
+    "workerBytes": 1610412,
+    "workerSha256": "ee97d73d920bbc7c3327071ef4a00f2cd44b0dc4f46606e6469c99eb23e816a3"
+  }
+}
