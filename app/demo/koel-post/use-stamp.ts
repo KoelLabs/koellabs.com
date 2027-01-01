@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import useSpeechAudio from '../use-speech-audio';
 
 type Utterance = { text: string; voice: number; target?: string; phones?: string };
 type Response = {
@@ -29,7 +30,7 @@ export function useStamp() {
   const waves = useRef<SVGGElement>(null);
   const pixels = useRef<Uint8ClampedArray>();
   const worker = useRef<Worker>();
-  const context = useRef<AudioContext>();
+  const { context, resume } = useSpeechAudio();
   const source = useRef<AudioBufferSourceNode>();
   const request = useRef(0);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
@@ -106,24 +107,20 @@ export function useStamp() {
       worker.current?.terminate();
       source.current?.stop();
       source.current = undefined;
-      void context.current?.close();
-      context.current = undefined;
     };
-  }, []);
+  }, [context]);
 
   function play(index: number, utterance: Utterance) {
     stop();
     if (index === active || state !== 'ready') return;
     const id = request.current;
-    // Unlock audio in the user's click handler, before the worker returns on mobile.
     function failed() {
       if (id !== request.current) return;
       stop();
       setError('Audio could not start. Check your browser’s sound settings and try again.');
     }
     try {
-      context.current ??= new AudioContext();
-      void context.current.resume().catch(failed);
+      void resume().catch(failed);
       setActive(index);
       worker.current!.postMessage({ id, ...utterance });
     } catch {

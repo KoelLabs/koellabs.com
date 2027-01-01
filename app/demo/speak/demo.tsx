@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Square, Download, RotateCcw, ChevronDown, Loader2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/base/button';
 import AudioPlayer from '@/app/blog/blog-components/audio-player';
+import useSpeechAudio from '../use-speech-audio';
 import Blind from './blind';
 import listening from './listening.json';
 const { size } = listening;
@@ -157,7 +158,7 @@ export default function Demo() {
     [error, fail] = useState(''),
     [url, setUrl] = useState(''),
     [stats, report] = useState('');
-  const ctx = useRef<AudioContext | null>(null),
+  const { context: ctx, resume } = useSpeechAudio(),
     worker = useRef<Worker | null>(null),
     current = useRef(0),
     sources = useRef<AudioBufferSourceNode[]>([]);
@@ -201,7 +202,6 @@ export default function Demo() {
   useEffect(
     () => () => {
       worker.current?.terminate();
-      void ctx.current?.close();
     },
     [],
   );
@@ -246,10 +246,7 @@ export default function Demo() {
             ]),
           }
         : request();
-      if (!inspect) {
-        ctx.current ??= new AudioContext();
-        await ctx.current.resume();
-      }
+      if (!inspect) await resume();
       if (id !== current.current) return;
       const thread = (worker.current ??= new Worker('/speak/web/worker.js', { type: 'module' }));
       const chunks: Float32Array[] = [];
